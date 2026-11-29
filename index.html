@@ -363,9 +363,10 @@ const setOf=g=>Math.floor(g/N)+1;
 const setNo=k=>{const s=db.sets[k]||{};return s.no||(role()==='set'?Math.max(1,mySets().indexOf(k+1)+1):k+1)};
 const RT=g=>{const t=db.sets[setOf(g)-1];return(t&&t.rate)||db.rate};
 const ownerOf=k=>{const t=db.sets[k]||{};return t.co||(db.access.find(a=>a.set===k+1)||{}).email||''};
-const sold=k=>!!ownerOf(k);
-const grp=k=>{const o=ownerOf(k);return db.sets.map((_,x)=>x).filter(x=>ownerOf(x)===o)};
-const locNo=g=>{const k=setOf(g)-1;return grp(k).indexOf(k)*N+g%N+1};
+const dead=k=>!!(db.sets[k]&&db.sets[k].del);
+const sold=k=>!!ownerOf(k)||dead(k);
+const grp=k=>{const o=ownerOf(k);return db.sets.map((_,x)=>x).filter(x=>!dead(x)&&ownerOf(x)===o)};
+const locNo=g=>{const k=setOf(g)-1,i=grp(k).indexOf(k);return (i<0?k:i)*N+g%N+1};
 const ownIdx=()=>db.sets.map((_,k)=>k).filter(k=>!sold(k));
 const setTitle=k=>{const t=db.sets[k]||{},r=role(),a=grp(k).indexOf(k)*N+1,rg='Lockers '+a+'–'+(a+N-1);return r==='main'||r==='set'?rg:(t.shop?t.shop:rg)};
 const lab=g=>{const t=db.sets[setOf(g)-1]||{},r=role();return (r!=='main'&&r!=='set'&&t.shop?t.shop+' · ':'')+'Locker '+locNo(g)};
@@ -398,13 +399,18 @@ function admin(){const r=role();if(!r){closeSheet();go('');return}r==='main'?own
 function owner(){const OI=ownIdx(),S=OI.map(k=>db.sets[k]),inOwn=g=>!sold(Math.floor(g/N)),occ=db.boxes.filter((b,g)=>b.s==='full'&&inOwn(g)).length,uses=S.reduce((a,s)=>a+s.uses,0),ownPays=db.pays.filter(p=>inOwn(p.box-1)),custs=new Set(ownPays.map(p=>p.phone)).size;if(!OI.includes(oset))oset=OI.length?OI[0]:0;let c;
  if(otab==='ov')c=`<div class="stats"><div class="stat"><b>${S.length*N}</b>Lockers</div></div><div class="stats"><div class="stat f"><b>${occ}</b>In use now</div><div class="stat a"><b>${uses}</b>Lockers taken</div></div><div class="stats"><div class="stat g"><b>₹${ownPays.filter(okp).reduce((a,p)=>a+p.amt,0)}</b>Total revenue</div><div class="stat"><b>${custs}</b>Customers</div></div>`+
   OI.map(k=>{const s=db.sets[k],o=db.boxes.slice(k*N,k*N+N).filter(b=>b.s==='full').length;
-   return `<div class="card"><div class="rowb"><h2>${esc(setTitle(k))}</h2><span class="badge ${o?'f':''}">${o} / ${N} in use</span></div><div class="dl"><div><span>Taken so far</span><b>${s.uses}</b></div><div><span>Revenue</span><b>₹${setRev(k)}</b></div></div><button class="btn o" onclick="otab='ac';admin()">Give access</button></div>`}).join('')+
+   return `<div class="card"><div class="rowb"><h2>${esc(setTitle(k))}</h2><span class="badge ${o?'f':''}">${o} / ${N} in use</span></div><div class="dl"><div><span>Taken so far</span><b>${s.uses}</b></div><div><span>Revenue</span><b>₹${setRev(k)}</b></div></div><button class="btn o" onclick="otab='ac';admin()">Give access</button><button class="btn r" onclick="delSet(${k})">Delete these lockers</button></div>`}).join('')+
   `<button class="btn" onclick="addSet()">Add ${N} more lockers</button>`;
  else if(otab==='lk')c=`<div class="chips" style="margin:8px 0">${OI.map(k=>`<label onclick="oset=${k};admin()" style="cursor:pointer;${k===oset?'border-color:var(--gold)':''}">${esc(setTitle(k))}</label>`).join('')}</div>`+(OI.length?lockGrid(oset):'<p class="mute">No sets of your own yet.</p>');
  else if(otab==='ac')c=accForm()+accList();
  else c=`<div class="card"><h2>Access history</h2>${db.audit.length?db.audit.slice(0,40).map(l=>`<div class="log">${fmt(l.t)} · ${esc(l.m.replace(/\d+ new (sets?|lockers)( \(\d+ lockers\))? given to/,'Sold to'))}</div>`).join(''):'<p class="mute">Nothing yet.</p>'}</div><div class="card"><h2>Locker activity</h2>${db.logs.filter(l=>inOwn(l.b-1)).slice(0,40).map(l=>`<div class="log">${fmt(l.t)}  ${lab(l.b-1)}: ${esc(l.m.replace(/\d+ new (sets?|lockers)( \(\d+ lockers\))? given to/,'Sold to'))}</div>`).join('')||'<p class="mute">No activity yet.</p>'}</div>`;
  app.innerHTML=`${brand()}<h1>Owner panel</h1><p class="mute sm">Full overview of your lockers, payments and sales.</p>${seg(otab,[['ov','Overview'],['lk','Lockers'],['ac','Access'],['hi','History']],'setO')}${c}<button class="btn o" onclick="acct()">Account and sign out</button>`}
 function setO(k){otab=k;admin()}
+function delSet(k){if(role()!=='main'||sold(k))return;sync();const lo=db.boxes.slice(k*N,k*N+N);
+ if(lo.some(b=>b.s!=='free')){toast('Some lockers are in use right now. Delete after they are released.');return}
+ if(!confirm('Delete these '+N+' lockers? Their QR codes will stop working. This cannot be undone.'))return;
+ db.sets[k].del=true;for(let j=0;j<N;j++){db.oos[k*N+j]=true;db.boxes[k*N+j]={s:'free',open:false}}
+ db.audit.unshift({t:Date.now(),m:N+' lockers deleted'});save();admin();toast('Lockers deleted.')}
 function addSet(){if(role()!=='main')return;if(db.sets.length>=60){toast('Maximum number of lockers reached.');return}db.sets.push({uses:0});for(let i=0;i<N;i++)db.boxes.push({s:'free',open:false});db.audit.unshift({t:Date.now(),m:N+' lockers added'});save();admin()}
 function assignSet(k,e,shop){const t=db.sets[k];if(!t||t.co===e)return;const mine=db.sets.filter(x=>x.co===e);t.co=e;if(shop)t.shop=shop;else if(!t.shop){const o=mine.find(x=>x.shop);if(o)t.shop=o.shop}t.no=Math.max(0,...mine.map(x=>x.no||0))+1}
 function gkPrev(){const n=parseInt($('gk').value,10),e=$('gkp');if(!e)return;e.textContent=n>=1?(Math.ceil(n/N)*N)+' lockers and '+(Math.ceil(n/N)*N)+' QR codes will be created.':'Lockers are made in blocks of '+N+'. Example: 50 lockers = 50 QR codes.'}
@@ -750,17 +756,20 @@ function setST(k){stype=k;admin()}
 const sellSeg=()=>seg(stype,[['priv','🔒 Sell Private'],['pub','🌐 Sell Public']],'setST');
 accForm=function(){
  if(stype==='pub')return sellSeg()+`<div class="card sellhero"><h2>🌐 Sell Public</h2><p class="mute sm">Coming soon. Tell me how Sell Public should work and I will build it here.</p></div>`;
- return sellSeg()+`<div class="card sellhero"><h2>🔒 Sell Private</h2><p class="mute sm">Enter the buyer's Gmail and how many lockers you sold. Every locker gets its own QR code. The buyer's admin panel is created automatically when they sign in with that Gmail. Their Gmail and all details stay visible only to the buyer. You see just the shop name.</p><label>Buyer's Gmail</label><input id="ge" type="email" placeholder="buyer@gmail.com"><label>Shop or library name (required)</label><input id="gn2" maxlength="40" placeholder="e.g. Ayush Library"><label>Number of lockers (max ${10*N} at a time)</label><div class="qk">${[25,50,75,100,250].map(n=>`<button class="sm2" onclick="pickK(${n})">${n}</button>`).join('')}</div><input id="gk" inputmode="numeric" maxlength="3" value="${N}" oninput="sellSum()"><input id="gs" type="hidden"><div class="selsum" id="ss">${N} lockers and ${N} QR codes</div><div class="err" id="gr"></div><button class="btn" onclick="sellNow()">Sell privately and create panel</button></div>`};
+ return sellSeg()+`<div class="card sellhero"><h2>🔒 Sell Private</h2><p class="mute sm">Enter the buyer's Gmail and how many lockers you sold. Every locker gets its own QR code. The buyer's admin panel is created automatically when they sign in with that Gmail. You will see the buyer's Gmail, name, mobile and allotted lockers here. His sales and customers stay private.</p><label>Buyer's Gmail</label><input id="ge" type="email" placeholder="buyer@gmail.com"><label>Buyer's name</label><input id="gbn" maxlength="40" placeholder="e.g. Ramesh Sharma"><label>Buyer's mobile number</label><input id="gbp" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number"><label>Shop or library name (required)</label><input id="gn2" maxlength="40" placeholder="e.g. Ayush Library"><label>Number of lockers (max ${10*N} at a time)</label><div class="qk">${[25,50,75,100,250].map(n=>`<button class="sm2" onclick="pickK(${n})">${n}</button>`).join('')}</div><input id="gk" inputmode="numeric" maxlength="3" value="${N}" oninput="sellSum()"><input id="gs" type="hidden"><div class="selsum" id="ss">${N} lockers and ${N} QR codes</div><div class="err" id="gr"></div><button class="btn" onclick="sellNow()">Sell privately and create panel</button></div>`};
 function pickK(n){$('gk').value=n;sellSum()}
 function sellSum(){const k=Math.ceil((parseInt($('gk').value,10)||0)/N)*N;$('ss').textContent=k+' lockers and '+k+' QR codes (made in blocks of '+N+')'}
 function sellNow(){if(role()!=='main')return;if(($('gn2').value||'').trim().length<2){$('gr').textContent='Enter the shop or library name.';return}
- const e=$('ge').value.trim().toLowerCase(),n=db.access.length;grant();
- if(db.access.length>n){db.sold=db.sold||{};db.sold[e]=db.sold[e]||Date.now();save();admin()}}
+ const bn=($('gbn').value||'').replace(/[<>&"'`]/g,'').trim().slice(0,40),bp=($('gbp').value||'').replace(/\D/g,'');
+ if(bn.length<2){$('gr').textContent="Enter the buyer's name.";return}
+ if(bp.length!==10){$('gr').textContent="Enter the buyer's 10-digit mobile number.";return}
+ const e=$('ge').value.trim().toLowerCase(),sh=($('gn2').value||'').replace(/[<>&"'`]/g,'').trim().slice(0,40),n=db.access.length;grant();
+ if(db.access.length>n){db.sold=db.sold||{};db.sold[e]=db.sold[e]||Date.now();db.buyers=db.buyers||{};db.buyers[e]={name:bn,phone:bp,shop:sh};save();admin()}}
 accList=function(){if(stype==='pub')return '';const by={};db.access.forEach(a=>(by[a.email]=by[a.email]||[]).push(a.set-1));const ems=Object.keys(by);
- return `<div class="card"><h2>Sold privately (${ems.length})</h2><p class="mute sm">Everything about the buyer's lockers is hidden from you. Only the buyer sees it.</p>`+(ems.length?ems.map(e=>{const ks=by[e],shop=(db.sets[ks[0]]||{}).shop||'Private shop';
-  return `<div class="buyer"><div class="rowb"><b>${esc(shop)}</b><span class="badge g">Sold ✓</span></div><div class="two"><button class="btn r" onclick="revokeAll('${encodeURIComponent(e)}')">Take back</button></div></div>`}).join(''):'<p class="mute">Nothing sold yet.</p>')+'</div>'};
+ return `<div class="card"><h2>Sold privately (${ems.length})</h2><p class="mute sm">Buyer details and allotted lockers. His customers and sales stay hidden.</p>`+(ems.length?ems.map(e=>{const ks=by[e],shop=(db.sets[ks[0]]||{}).shop||'Private shop',b=(db.buyers||{})[e]||{},n=ks.length*N;
+  return `<div class="buyer"><div class="rowb"><b>${esc(shop)}</b><span class="badge g">Sold ✓</span></div><div class="dl"><div><span>Buyer name</span><b>${esc(b.name||'Not saved')}</b></div><div><span>Mobile</span><b>${esc(b.phone||'Not saved')}</b></div><div><span>Gmail</span><b style="word-break:break-all">${esc(e)}</b></div><div><span>Allotted lockers</span><b>${n} (Locker 1–${n})</b></div>${db.sold&&db.sold[e]?`<div><span>Sold on</span><b>${fmt(db.sold[e])}</b></div>`:''}</div><div class="two"><button class="btn r" onclick="revokeAll('${encodeURIComponent(e)}')">Take back</button></div></div>`}).join(''):'<p class="mute">Nothing sold yet.</p>')+'</div>'};
 /* hide every buyer Gmail from the owner's screen: show the shop name instead */
-const maskMail=()=>{let h=app.innerHTML;new Set(db.access.map(a=>a.email)).forEach(e=>{if(e===OWNER)return;const a=db.access.find(x=>x.email===e),sh=(db.sets[a.set-1]||{}).shop||'a shop';h=h.split(e).join(sh)});app.innerHTML=h};
+const maskMail=()=>{if(otab==='ac')return;let h=app.innerHTML;new Set(db.access.map(a=>a.email)).forEach(e=>{if(e===OWNER)return;const a=db.access.find(x=>x.email===e),sh=(db.sets[a.set-1]||{}).shop||'a shop';h=h.split(e).join(sh)});app.innerHTML=h};
 
 /* ---- Server-ready: everything that belongs to ONE shop owner, in one object ----
    Later, save SHOP.slice(email) per owner on your server instead of one shared row. */
