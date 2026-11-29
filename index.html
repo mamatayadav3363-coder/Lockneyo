@@ -116,7 +116,7 @@ select{width:100%;padding:13px 14px;font:600 16px Manrope,sans-serif;border:1.5p
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 /* Put your website address here once it is hosted, e.g. 'https://lockneyo.com/'. QR codes then use it. Empty = this page's own address. */
-const SITE='';
+const SITE='https://mamatayadav3363-coder.github.io/Lockneyo/';
 const OWNER='ayushyadav8173799@gmail.com';
 const N=25,KEY='lockNewV5',DEV='lockNewDeviceV5';let FEE=20;const okp=p=>!p.st||p.st==='ok';
 /* Put your server URL here, e.g. 'https://api.yourdomain.com'. Empty = demo mode (works only in this browser). */
@@ -154,7 +154,7 @@ function route(){stopScan();closeSheet();sync();const h=location.hash.slice(1);f
  navSync()}
 const go=h=>{location.hash=h;route()};
 addEventListener('hashchange',route);
-setInterval(()=>{if(sync()){navSync();if(page==='admin'){admin();if(sel!==null)renderSheet()}}},1500);
+setInterval(()=>{if(sync()){navSync();if(page==='admin'){admin();if(sel!==null)renderSheet()}}},600);
 
 /* Home and scanner */
 function mycard(i){const b=db.boxes[i];
@@ -456,24 +456,29 @@ const _startScan=startScan;
 startScan=function(){setTimeout(()=>{const v=$('cam'),c=$('cst');if(v&&c&&((!stream&&c.textContent.startsWith('Starting'))||(stream&&!(v.videoWidth>0))))c.textContent='Camera is blank. Open this link in Chrome or Safari (not inside WhatsApp), or enter the locker number below.'},3500);return _startScan()};
 const _navSync=navSync;
 navSync=function(){_navSync();const b=$('navAdmin');if(b)b.style.display=role()?'':'none'};
-/* ---- Shared data through Supabase: every phone and laptop sees the same lockers ---- */
-let xBusy=false,xDirty=false,xErr='';
+/* ---- Shared data through Supabase: every phone and laptop sees the same lockers, live ---- */
+let xBusy=false,xDirty=false,xErr='',xPulling=false,xRetry=0;
 const xHd=()=>SB_KEY.startsWith('sb_')?{apikey:SB_KEY,'Content-Type':'application/json'}:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
+const xWhy=c=>c===401||c===403?'Permission blocked: run the SQL in Supabase':c===404?'Table app_state missing: run the SQL':'Server error '+c;
 function xSt(t,ok){let e=document.getElementById('xs');if(!e){e=document.createElement('div');e.id='xs';e.style.cssText='position:fixed;left:8px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:30;font:700 11px Manrope,sans-serif;padding:3px 9px;border-radius:10px;background:var(--panel);border:1px solid var(--line);pointer-events:none';document.body.appendChild(e)}e.style.color=ok?'var(--free)':'var(--full)';e.textContent='● '+t}
-async function xPush(){if(!SB_URL)return;if(xBusy){xDirty=true;return}xBusy=true;
- try{const r=await fetch(SB_URL+'/rest/v1/app_state?id=eq.1',{method:'PATCH',headers:{...xHd(),Prefer:'return=representation'},body:JSON.stringify({data:db,updated_at:new Date().toISOString()})}),j=await r.json().catch(()=>null);
-  if(!r.ok){xErr='Save failed ('+r.status+')';xSt(xErr,0)}else if(Array.isArray(j)&&!j.length){xErr='Row missing: run the SQL';xSt(xErr,0)}else{xErr='';xSt('Synced '+new Date().toLocaleTimeString('en-IN'),1)}}
- catch(e){xErr='No connection';xSt(xErr,0)}
+async function xPush(){if(!SB_URL)return;if(xBusy){xDirty=true;return}xBusy=true;let bad=false;
+ try{const r=await fetch(SB_URL+'/rest/v1/app_state?id=eq.1',{method:'PATCH',cache:'no-store',headers:{...xHd(),Prefer:'return=representation'},body:JSON.stringify({data:db,updated_at:new Date().toISOString()})}),j=await r.json().catch(()=>null);
+  if(!r.ok){xErr=xWhy(r.status);bad=true}else if(Array.isArray(j)&&!j.length){xErr='Row missing: run the SQL in Supabase';bad=true}else{xErr='';xSt('Live · saved '+new Date().toLocaleTimeString('en-IN'),1)}}
+ catch(e){xErr='No internet connection';bad=true}
+ if(bad){xSt(xErr+' (retrying)',0);clearTimeout(xRetry);xRetry=setTimeout(xPush,3000)}
  xBusy=false;if(xDirty){xDirty=false;xPush()}}
-async function xPull(){if(!SB_URL||xBusy)return;
- try{const r=await fetch(SB_URL+'/rest/v1/app_state?id=eq.1&select=data',{headers:xHd()});
-  if(!r.ok){xSt('Read failed ('+r.status+')',0);return}
+async function xPull(){if(!SB_URL||xBusy||xPulling)return;xPulling=true;
+ try{const r=await fetch(SB_URL+'/rest/v1/app_state?id=eq.1&select=data&_='+Date.now(),{cache:'no-store',headers:xHd()});
+  if(!r.ok){xErr=xWhy(r.status);xSt(xErr,0);xPulling=false;return}
   const j=await r.json(),d=j[0]&&j[0].data;
-  if(!j.length){xSt('Row missing: run the SQL',0);return}
-  if(!d||!d._ts){xPush();return}
-  if(d._ts>(db._ts||0))localStorage.setItem(KEY,JSON.stringify(d));
-  if(!xErr)xSt('Synced '+new Date().toLocaleTimeString('en-IN'),1)}catch(e){xSt('No connection',0)}}
-setInterval(xPull,2000);xPull();
+  if(!j.length){xErr='Row missing: run the SQL in Supabase';xSt(xErr,0);xPulling=false;return}
+  if(!d||!d._ts){xPulling=false;xPush();return}
+  if(d._ts>(db._ts||0)){localStorage.setItem(KEY,JSON.stringify(d));if(sync()){navSync();if(page==='admin'){admin();if(sel!==null)renderSheet()}}}
+  if(!xErr)xSt('Live · updated '+new Date().toLocaleTimeString('en-IN'),1)}catch(e){xSt('No internet connection',0)}
+ xPulling=false}
+setInterval(()=>{if(!document.hidden)xPull()},1000);xPull();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)xPull()});
+addEventListener('focus',xPull);addEventListener('online',()=>{xPush();xPull()});
 route();
 </script>
 </body>
