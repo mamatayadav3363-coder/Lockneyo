@@ -620,7 +620,7 @@ async function xPush(){if(!SB_URL)return;if(xBusy){xDirty=true;return}xBusy=true
  if(bad){xSt(xErr+' (retrying)',0);clearTimeout(xRetry);xRetry=setTimeout(xPush,3000)}
  xBusy=false;if(xDirty){xDirty=false;xPush()}}
 async function xPull(){if(!SB_URL||xBusy||xPulling)return;xPulling=true;
- try{const r=await fetch(SB_URL+'/rest/v1/app_state?id=eq.1&select=data&_='+Date.now(),{cache:'no-store',headers:xHd()});
+ try{const r=await fetch(SB_URL+'/rest/v1/app_state?id=eq.1&select=data',{cache:'no-store',headers:xHd()});
   if(!r.ok){xErr=xWhy(r.status);xSt(xErr,0);xPulling=false;return}
   const j=await r.json(),d=j[0]&&j[0].data;
   if(!j.length){xErr='Row missing: run the SQL in Supabase';xSt(xErr,0);xPulling=false;return}
