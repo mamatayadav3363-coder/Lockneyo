@@ -208,7 +208,7 @@ setInterval(()=>{if(sync()){navSync();boxLive();if(page==='admin'){admin();if(se
 function mycard(i){const b=db.boxes[i];
  return `<div class="card"><div class="rowb"><div><p class="mute sm" style="margin:0">Hello,</p><h2 style="margin:0">${esc(b.name)}</h2><span class="badge g" style="margin-top:6px">${lab(i)}</span></div><span class="badge ${b.open?'':'f'}">${b.open?'Unlocked':'Locked'}</span></div>
  <div class="state">${lockIcon(b.open)}<div><b>${b.open?'Your locker is unlocked':'Your locker is locked'}</b><br><span class="mute sm">${b.open?'Close it when you’re done':'Only this phone can open it'}</span></div></div>
- <div class="dl"><div><span>Mobile</span><b>${esc(b.phone)}</b></div><div><span>Using since</span><b>${fmt(b.since)}</b></div><div><span>Time used</span><b>${dur(b.since)}</b></div><div><span>Paid</span><b>₹${b.paid||FEE} ✓</b></div><div><span>Receipt</span><b>${esc(b.pid||'-')}</b></div></div>${actions(i)}</div>`}
+ <div class="dl"><div><span>Mobile</span><b>${esc(b.phone)}</b></div><div><span>Using since</span><b>${fmt(b.since)}</b></div><div><span>Time used</span><b>${dur(b.since)}</b></div><div><span>Paid</span><b>₹${b.paid||RT(i).base} ✓</b></div><div><span>Receipt</span><b>${esc(b.pid||'-')}</b></div></div>${actions(i)}</div>`}
 const who=()=>{const ph=dev.vphone,c=ph&&db.customers[ph];return c?c.name:''};
 function home(){
  const mine=db.boxes.map((b,i)=>i).filter(owned),scan=!mine.length||wantScan;
@@ -237,17 +237,17 @@ function found(t){const m=/box-(\d+)-(\d+)/.exec(t);if(m&&!allowedSet(+m[1])){if
 /* Locker page after scanning */
 function box(i){const b=db.boxes[i],mine=owned(i);let body;
  if(flow.step==='vo')body=`<h2>Verify your number</h2><p class="mute">We sent a 6-digit code to ${mask(flow.phone)}. It’s valid for 10 minutes.</p><input class="otp" id="ot" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><div class="err" id="er"></div><button class="btn" onclick="verifyClaim(${i})">Verify</button><button class="btn o" onclick="flow={};otp=null;box(${i})">Back</button>`;
- else if(flow.step==='pay')body=`<h2>Pay to start</h2><p class="mute sm">${esc(flow.name)} · ${esc(flow.phone)}</p><p style="font-size:38px;font-weight:800;margin:6px 0 2px">₹${FEE}</p><p class="mute sm">First ${db.rate.hrs} hours included, then ₹${db.rate.hr} per hour (paid when you release). Open and close as often as you like.</p><div class="two"><button class="btn" onclick="payNow(${i},'Cash')">Pay cash</button><button class="btn" onclick="payNow(${i},'Online')">Pay online</button></div><button class="btn o" onclick="flow={};box(${i})">Back</button>`;
+ else if(flow.step==='pay')body=`<h2>Pay to start</h2><p class="mute sm">${esc(flow.name)} · ${esc(flow.phone)}</p><p style="font-size:38px;font-weight:800;margin:6px 0 2px">₹${RT(i).base}</p><p class="mute sm">First ${RT(i).hrs} hours included, then ₹${RT(i).hr} per hour (paid when you release). Open and close as often as you like.</p><div class="two"><button class="btn" onclick="payNow(${i},'Cash')">Pay cash</button><button class="btn" onclick="payNow(${i},'Online')">Pay online</button></div><button class="btn o" onclick="flow={};box(${i})">Back</button>`;
  else if(flow.step==='otp')body=`<h2>Verify it’s you</h2><p class="mute">We sent a 6-digit code to ${mask(flow.phone)}. It’s valid for 10 minutes.</p><input class="otp" id="ot" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><div class="err" id="er"></div><button class="btn" onclick="checkOtp(${i})">Verify</button>`;
  else if(mine)body=ctrl(i);
- else if(b.s==='free')body=`<h2>This locker is available</h2><p class="mute">Enter your details, then pay ₹${FEE} to start.</p><label>Your name</label><input id="nm" autocomplete="name" value="${esc(who())}"><label>Mobile number</label><input id="ph" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit number" value="${esc(dev.vphone||'')}"><div class="err" id="er"></div><button class="btn" onclick="claim(${i})">Continue to payment</button>`;
+ else if(b.s==='free')body=`<h2>This locker is available</h2><p class="mute">Enter your details, then pay ₹${RT(i).base} to start.</p><label>Your name</label><input id="nm" autocomplete="name" value="${esc(who())}"><label>Mobile number</label><input id="ph" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit number" value="${esc(dev.vphone||'')}"><div class="err" id="er"></div><button class="btn" onclick="claim(${i})">Continue to payment</button>`;
  else body=`<h2>This locker is already occupied</h2><p class="mute">Someone is using it right now, so it can’t be opened. Please scan another locker.</p><button class="btn o" onclick="sendOtp(${i})">This is my locker</button>`;
  app.innerHTML=`${brand()}<div class="door-wrap"><i class="led ${b.s==='full'&&!b.open?'':'on'}"></i><div class="inside">${b.s==='full'?'📦':''}</div><div class="door ${b.open?'open':''}"></div></div>
  <h1 style="text-align:center;margin:8px 0 6px">${lab(i)}</h1><div style="text-align:center"><span class="badge ${b.s==='full'?'f':''}" style="font-size:16px;padding:5px 18px">${b.s==='full'?'Occupied':'Available'}</span> ${mine?`<span class="badge g">${b.open?'Unlocked':'Locked'}</span>`:''}</div>${mine&&!flow.step?customerCard(b.phone):''}<div class="card">${body}</div>`}
 function actions(i){const b=db.boxes[i];
  const lockSvg='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',openSvg='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>';
  return (b.open?`<button class="tog" onclick="setOpen(${i},false)"><span class="ic">${lockSvg}</span><span><b>Lock locker</b><small>Door is open. Tap to close it</small></span></button>`:`<button class="tog go" onclick="setOpen(${i},true)"><span class="ic">${openSvg}</span><span><b>Unlock locker</b><small>Door is locked. Tap to open it</small></span></button>`)+`<button class="rel" onclick="releaseAsk(${i})"><svg viewBox="0 0 24 24"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg>I’m done, release locker</button><p class="relnote">Already paid. Releasing frees the locker for the next person.</p>`}
-function ctrl(i){const b=db.boxes[i];return `<h2>Hello, ${esc(b.name)}</h2><p style="margin:0 0 6px"><span class="badge g">${lab(i)}</span></p><p class="mute sm">${esc(b.phone)} · since ${fmt(b.since)} · paid ₹${b.paid||FEE} ✓ (${esc(b.pid||'-')})</p>`+actions(i)}
+function ctrl(i){const b=db.boxes[i];return `<h2>Hello, ${esc(b.name)}</h2><p style="margin:0 0 6px"><span class="badge g">${lab(i)}</span></p><p class="mute sm">${esc(b.phone)} · since ${fmt(b.since)} · paid ₹${b.paid||RT(i).base} ✓ (${esc(b.pid||'-')})</p>`+actions(i)}
 function customerCard(ph){const c=db.customers[ph];if(!c)return '';return `<div class="card"><div class="rowb"><div><p class="mute sm" style="margin:0">Customer</p><h2 style="margin:0">${esc(c.name)}</h2></div><span class="badge ${c.visits>1?'g':''}">${c.visits>1?'Returning':'New'} customer</span></div><div class="dl"><div><span>Mobile</span><b>${esc(ph)}</b></div><div><span>Visits</span><b>${c.visits}</b></div><div><span>Total paid</span><b>₹${c.paid}</b></div><div><span>First visit</span><b>${fmt(c.since)}</b></div></div></div>`}
 function claim(i){sync();if(db.boxes[i].s!=='free'){box(i);toast('Someone just took this locker.');return}
  const name=$('nm').value.trim(),phone=$('ph').value.trim();
@@ -265,11 +265,11 @@ function payNow(i,m){sync();if(db.boxes[i].s!=='free'){flow={};box(i);toast('Som
  document.querySelectorAll('.two .btn').forEach(x=>x.disabled=true);
  setTimeout(()=>{sync();const b=db.boxes[i];if(b.s!=='free'){flow={};box(i);toast('Someone just took this locker.');return}
   const id='P'+Date.now().toString(36).toUpperCase();
-  const c=db.customers[phone]||(db.customers[phone]={name,visits:0,paid:0,since:Date.now()});c.name=name;c.visits++;c.paid+=FEE;dev.phone=phone;dev.vphone=phone;if(me())db.links[me()]=phone;
-  db.pays.unshift({id,t:Date.now(),box:i+1,name,phone,amt:FEE,method:m});dev.p.push(id);
-  const t=tok();Object.assign(b,{s:'full',open:true,out:false,name,phone,tok:t,since:Date.now(),paid:FEE,pid:id});dev[i]=t;
-  db.sets[setOf(i)-1].uses++;log(i,'₹'+FEE+' paid ('+m+') by '+name+'. Locker unlocked');flow={};save();
-  server('/api/pay',{locker:i+1,phone,amount:FEE,method:m,receipt:id});server('/api/locker/'+(i+1)+'/unlock',{});
+  const c=db.customers[phone]||(db.customers[phone]={name,visits:0,paid:0,since:Date.now()});c.name=name;c.visits++;c.paid+=RT(i).base;dev.phone=phone;dev.vphone=phone;if(me())db.links[me()]=phone;
+  db.pays.unshift({id,t:Date.now(),box:i+1,name,phone,amt:RT(i).base,method:m});dev.p.push(id);
+  const t=tok();Object.assign(b,{s:'full',open:true,out:false,name,phone,tok:t,since:Date.now(),paid:RT(i).base,pid:id});dev[i]=t;
+  db.sets[setOf(i)-1].uses++;log(i,'₹'+RT(i).base+' paid ('+m+') by '+name+'. Locker unlocked');flow={};save();
+  server('/api/pay',{locker:i+1,phone,amount:RT(i).base,method:m,receipt:id});server('/api/locker/'+(i+1)+'/unlock',{});
   box(i);toast('Payment received. Your locker is unlocked.')},m==='Online'?1200:400)}
 function sendOtp(i){sync();const b=db.boxes[i];if(b.s!=='full'){box(i);return}
  const code=String(Math.floor(100000+Math.random()*900000));
@@ -328,6 +328,7 @@ const role=()=>{const e=me();return !e?null:e===OWNER?'main':db.access.some(a=>a
 const mySets=()=>[...new Set(db.access.filter(a=>a.email===me()).map(a=>a.set))].sort();
 const setOf=g=>Math.floor(g/N)+1;
 const setNo=k=>{const s=db.sets[k]||{};return s.no||(role()==='set'?Math.max(1,mySets().indexOf(k+1)+1):k+1)};
+const RT=g=>{const t=db.sets[setOf(g)-1];return(t&&t.rate)||db.rate};
 const sold=k=>db.access.some(a=>a.set===k+1);
 const ownIdx=()=>db.sets.map((_,k)=>k).filter(k=>!sold(k));
 const setTitle=k=>{const s=db.sets[k]||{},r=role(),n='Set '+setNo(k);if(r==='main')return sold(k)?'Shop set #'+(k+1):'Set '+(ownIdx().indexOf(k)+1);if(r==='set')return n;return s.shop?s.shop:n};
@@ -402,11 +403,14 @@ function manager(){const my=mySets();if(!my.includes(mset+1))mset=my[0]-1;const 
    `<button class="btn o" onclick="xPostersMulti([${my.map(x=>x-1)}])">Print all ${my.length*N} QR codes</button>`}
  else if(mtab==='lk')c=lockGrid(k);
  else if(mtab==='py')c=payList(k);
+ else if(mtab==='pr')c=priceCard();
  else c='';
  const chips=multi&&mtab!=='ov'?`<div class="chips" style="margin:8px 0">${my.map(s=>`<label onclick="mset=${s-1};admin()" style="cursor:pointer;${s-1===k?'border-color:var(--gold)':''}">${esc(setTitle(s-1))}</label>`).join('')}</div>`:(!multi?`<p><span class="badge g">${esc(setTitle(my[0]-1))}</span></p>`:'');
- const tabs=multi?[['ov','Overview'],['lk','Lockers']]:[['lk','Lockers']];
+ const tabs=multi?[['ov','Overview'],['lk','Lockers'],['pr','Price']]:[['lk','Lockers'],['pr','Price']];
  app.innerHTML=`${brand()}<h1>${shop?esc(shop):'Set admin'}</h1><p class="mute sm">${multi?'You manage '+my.length+' sets · '+my.length*N+' lockers':'You manage '+N+' lockers'}</p>${chips}${seg(mtab,tabs,'setM')}${c}<button class="btn o" onclick="acct()">Account and sign out</button>`}
 function setM(t){mtab=t;admin()}
+function priceCard(){const r=RT((mySets()[0]-1)*N),n=mySets().length;return `<div class="card"><h2>Set your price</h2><p class="mute sm">This price applies to all your ${n} set${n>1?'s':''} (${n*N} lockers). Customers see it when they scan a locker.</p><div class="two"><div style="flex:1"><label>First price ₹</label><input id="xpb" inputmode="numeric" value="${r.base}"></div><div style="flex:1"><label>Hours included</label><input id="xph" inputmode="numeric" value="${r.hrs}"></div><div style="flex:1"><label>Then ₹/hour</label><input id="xpr" inputmode="numeric" value="${r.hr}"></div></div><p class="mute sm">Example: ₹${r.base} for the first ${r.hrs} hours, then ₹${r.hr} for every extra hour.</p><button class="btn" onclick="xSavePrice()">Save price</button></div>`}
+function xSavePrice(){if(role()!=='set')return;const b=+$('xpb').value,h=+$('xph').value,r=+$('xpr').value;if(!(b>=1&&b<=5000&&h>=1&&h<=48&&r>=0&&r<=5000)){toast('Enter valid numbers.');return}sync();mySets().forEach(n=>{if(db.sets[n-1])db.sets[n-1].rate={base:b,hrs:h,hr:r}});db.audit.unshift({t:Date.now(),m:'Price changed by '+me()+': ₹'+b+' for '+h+'h, then ₹'+r+'/h'});save();admin();toast('Price saved.')}
 function openSheet(i){if(!canManage(i))return;sel=i;renderSheet()}
 function renderSheet(){const i=sel;if(!canManage(i)){closeSheet();return}const b=db.boxes[i],link=(SITE||location.href.split('#')[0])+'#box-'+setOf(i)+'-'+(i%N+1),full=b.s==='full';
  const body=full?`<div class="state">${lockIcon(b.open)}<div><b>${b.out?'Customer is paying':b.open?'Door is open':'Door is locked'}</b><br><span class="mute sm">${b.out?'Items collected, waiting for payment':'In use right now'}</span></div></div>
@@ -427,7 +431,7 @@ const X={
  bl:g=>!!(db.oos[g]||db.clean[g]),
  ok:okp,
  hm:ms=>{const s=Math.max(0,Math.floor(ms/1000)),p=n=>String(n).padStart(2,'0');return Math.floor(s/3600)+':'+p(Math.floor(s/60)%60)+':'+p(s%60)},
- fare:b=>{const e=(Date.now()-b.since)/36e5,r=db.rate;return r.base+(e>r.hrs?Math.ceil(e-r.hrs)*r.hr:0)},
+ fare:b=>{const e=(Date.now()-b.since)/36e5,r=RT(db.boxes.indexOf(b));return r.base+(e>r.hrs?Math.ceil(e-r.hrs)*r.hr:0)},
  dk:t=>new Date(t).toDateString(),
  si:p=>Math.floor((p.box-1)/N),
  link:g=>(SITE||location.href.split('#')[0])+'#box-'+setOf(g)+'-'+(g%N+1),
@@ -462,11 +466,11 @@ function payNow(i,m){sync();if(db.boxes[i].s!=='free'||X.bl(i)){flow={};box(i);t
  document.querySelectorAll('.two .btn').forEach(x=>x.disabled=true);
  setTimeout(()=>{sync();const b=db.boxes[i];if(b.s!=='free'||X.bl(i)){flow={};box(i);toast('This locker is not available.');return}
   const cash=m==='Cash',id='P'+Date.now().toString(36).toUpperCase();
-  const c=db.customers[phone]||(db.customers[phone]={name,visits:0,paid:0,since:Date.now()});c.name=name;c.visits++;if(!cash)c.paid+=FEE;dev.phone=phone;dev.vphone=phone;if(me())db.links[me()]=phone;
-  db.pays.unshift({id,t:Date.now(),box:i+1,name,phone,amt:FEE,method:m,st:cash?'pending':'ok'});dev.p.push(id);
-  const t=tok();Object.assign(b,{s:'full',open:!cash,hold:cash,out:false,name,phone,tok:t,since:Date.now(),paid:FEE,pid:id,oa:cash?0:Date.now()});dev[i]=t;
-  db.sets[setOf(i)-1].uses++;log(i,cash?'Cash ₹'+FEE+' pending, waiting for the shopkeeper':'₹'+FEE+' paid ('+m+') by '+name+'. Locker unlocked');flow={};save();
-  server('/api/pay',{locker:i+1,phone,amount:FEE,method:m,receipt:id});if(!cash)server('/api/locker/'+(i+1)+'/unlock',{});
+  const c=db.customers[phone]||(db.customers[phone]={name,visits:0,paid:0,since:Date.now()});c.name=name;c.visits++;if(!cash)c.paid+=RT(i).base;dev.phone=phone;dev.vphone=phone;if(me())db.links[me()]=phone;
+  db.pays.unshift({id,t:Date.now(),box:i+1,name,phone,amt:RT(i).base,method:m,st:cash?'pending':'ok'});dev.p.push(id);
+  const t=tok();Object.assign(b,{s:'full',open:!cash,hold:cash,out:false,name,phone,tok:t,since:Date.now(),paid:RT(i).base,pid:id,oa:cash?0:Date.now()});dev[i]=t;
+  db.sets[setOf(i)-1].uses++;log(i,cash?'Cash ₹'+RT(i).base+' pending, waiting for the shopkeeper':'₹'+RT(i).base+' paid ('+m+') by '+name+'. Locker unlocked');flow={};save();
+  server('/api/pay',{locker:i+1,phone,amount:RT(i).base,method:m,receipt:id});if(!cash)server('/api/locker/'+(i+1)+'/unlock',{});
   box(i);toast(cash?'Pay the shopkeeper in cash. Your locker unlocks once they confirm.':'Payment received. Your locker is unlocked.')},m==='Online'?1200:400)}
 
 /* ---- Release: pay the extra time ---- */
