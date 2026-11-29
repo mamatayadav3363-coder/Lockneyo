@@ -328,7 +328,7 @@ const role=()=>{const e=me();return !e?null:e===OWNER?'main':db.access.some(a=>a
 const mySets=()=>[...new Set(db.access.filter(a=>a.email===me()).map(a=>a.set))].sort();
 const setOf=g=>Math.floor(g/N)+1;
 const setNo=k=>{const s=db.sets[k]||{};return s.no||(role()==='set'?Math.max(1,mySets().indexOf(k+1)+1):k+1)};
-const setTitle=k=>{const s=db.sets[k]||{},r=role(),n='Set '+setNo(k);if(r==='main')return s.co?(s.shop||s.co.split('@')[0])+' · '+n:n;if(r==='set')return n;return s.shop?s.shop:n};
+const setTitle=k=>{const s=db.sets[k]||{},r=role(),n='Set '+setNo(k);if(r==='main')return 'Set '+(k+1);if(r==='set')return n;return s.shop?s.shop:n};
 const lab=g=>setTitle(setOf(g)-1)+' · Locker '+(g%N+1);
 const allowedSet=n=>role()!=='set'||mySets().includes(n);
 const canManage=g=>role()==='main'||(role()==='set'&&mySets().includes(setOf(g)));
@@ -386,22 +386,23 @@ function grant(){if(role()!=='main')return;const e=$('ge').value.trim().toLowerC
 function clearSet(set){if(!db.access.some(x=>x.set===set)){const t=db.sets[set-1];if(t){delete t.co;delete t.shop;delete t.no}}}
 function revoke(k){if(role()!=='main')return;const a=db.access[k];if(!a)return;db.access.splice(k,1);db.audit.unshift({t:Date.now(),m:'Access removed from '+a.email+' for '+setTitle(a.set-1)});clearSet(a.set);save();admin()}
 function revokeAll(enc){if(role()!=='main')return;const e=decodeURIComponent(enc);if(!confirm('Take back all sets from this shop?'))return;const sets=db.access.filter(a=>a.email===e).map(a=>a.set);db.access=db.access.filter(a=>a.email!==e);sets.forEach(clearSet);db.audit.unshift({t:Date.now(),m:'All access removed from '+e});save();admin();toast('Sets taken back.')}
-function lockGrid(k){const lo=db.boxes.slice(k*N,k*N+N),f=lo.filter(b=>b.s==='free').length;return `<div class="stats"><div class="stat a"><b>${f}</b>Available</div><div class="stat f"><b>${N-f}</b>Occupied</div><div class="stat g"><b>₹${setRev(k)}</b>Revenue</div></div><p class="mute sm">Tap a locker to see its QR code or details.</p><div class="grid">${lo.map((b,j)=>`<button class="tile ${b.s==='full'?'full':''}" onclick="openSheet(${k*N+j})" aria-label="Locker ${j+1}">${j+1}<small>${b.out?'Paying':b.s==='full'?'Occupied':'Free'}</small></button>`).join('')}</div>`}
+function lockGrid(k){const lo=db.boxes.slice(k*N,k*N+N),f=lo.filter(b=>b.s==='free').length;return `<div class="stats"><div class="stat a"><b>${f}</b>Available</div><div class="stat f"><b>${N-f}</b>Occupied</div>${role()==='main'?`<div class="stat g"><b>₹${setRev(k)}</b>Revenue</div>`:''}</div><p class="mute sm">Tap a locker to see its QR code or details.</p><div class="grid">${lo.map((b,j)=>`<button class="tile ${b.s==='full'?'full':''}" onclick="openSheet(${k*N+j})" aria-label="Locker ${j+1}">${j+1}<small>${b.out?'Paying':b.s==='full'?'Occupied':'Free'}</small></button>`).join('')}</div>`}
 function payList(k){const m=db.pays.filter(p=>Math.floor((p.box-1)/N)===k);return `<div class="card"><h2>Payments</h2>${m.length?m.slice(0,50).map(p=>`<div class="log" style="font-size:15px;color:var(--ink)"><b>₹${p.amt}</b> · ${esc(p.method||'')} · ${lab(p.box-1)}<br><span class="mute sm">${esc(p.name)} · ${esc(p.phone)} · ${fmt(p.t)} · ${p.id}</span></div>`).join(''):'<p class="mute">No payments yet.</p>'}</div>`}
 function manager(){const my=mySets();if(!my.includes(mset+1))mset=my[0]-1;const k=mset,multi=my.length>1;
  if(!manager.i){manager.i=1;if(multi)mtab='ov'}
+ if(mtab==='py'||mtab==='ac')mtab=multi?'ov':'lk';
  if(mtab==='ov'&&!multi)mtab='lk';
  const shop=(db.sets[my[0]-1]||{}).shop||'';let c;
  if(mtab==='ov'){
   const rows=my.map(x=>{const j=x-1,lo=db.boxes.slice(j*N,j*N+N);return{j,lo,o:lo.filter(b=>b.s==='full').length,f:lo.filter(b=>b.s==='free').length}}),tO=rows.reduce((a,r)=>a+r.o,0),tF=rows.reduce((a,r)=>a+r.f,0),tR=rows.reduce((a,r)=>a+setRev(r.j),0);
-  c=`<div class="stats"><div class="stat"><b>${my.length}</b>Sets</div><div class="stat f"><b>${tO}</b>In use now</div><div class="stat a"><b>${tF}</b>Free</div></div><div class="stats"><div class="stat g"><b>₹${tR}</b>Total revenue</div><div class="stat"><b>${my.length*N}</b>Lockers</div></div>`+
-   rows.map(r=>`<div class="card"><div class="rowb"><h2>${esc(setTitle(r.j))}</h2><span class="badge ${r.o?'f':''}">${r.o} / ${N} in use</span></div><div class="strip">${r.lo.map(b=>`<i class="${b.out?'p':b.s==='full'?'f':''}"></i>`).join('')}</div><div class="dl"><div><span>Free now</span><b>${r.f}</b></div><div><span>Revenue</span><b>₹${setRev(r.j)}</b></div></div><div class="two"><button class="btn" onclick="mset=${r.j};mtab='lk';admin()">Open lockers</button><button class="btn o" onclick="xPosters(${r.j})">QR codes</button></div></div>`).join('')+
+  c=`<div class="stats"><div class="stat"><b>${my.length}</b>Sets</div><div class="stat f"><b>${tO}</b>In use now</div><div class="stat a"><b>${tF}</b>Free</div></div><div class="stats"><div class="stat"><b>${my.length*N}</b>Lockers</div></div>`+
+   rows.map(r=>`<div class="card"><div class="rowb"><h2>${esc(setTitle(r.j))}</h2><span class="badge ${r.o?'f':''}">${r.o} / ${N} in use</span></div><div class="strip">${r.lo.map(b=>`<i class="${b.out?'p':b.s==='full'?'f':''}"></i>`).join('')}</div><div class="dl"><div><span>Free now</span><b>${r.f}</b></div></div><div class="two"><button class="btn" onclick="mset=${r.j};mtab='lk';admin()">Open lockers</button><button class="btn o" onclick="xPosters(${r.j})">QR codes</button></div></div>`).join('')+
    `<button class="btn o" onclick="xPostersMulti([${my.map(x=>x-1)}])">Print all ${my.length*N} QR codes</button>`}
  else if(mtab==='lk')c=lockGrid(k);
  else if(mtab==='py')c=payList(k);
  else c=`<div class="card"><h2>Activity</h2>${db.logs.filter(l=>Math.floor((l.b-1)/N)===k).slice(0,30).map(l=>`<div class="log">${fmt(l.t)} · Locker ${(l.b-1)%N+1}: ${esc(l.m)}</div>`).join('')||'<p class="mute">No activity yet.</p>'}</div>`;
  const chips=multi&&mtab!=='ov'?`<div class="chips" style="margin:8px 0">${my.map(s=>`<label onclick="mset=${s-1};admin()" style="cursor:pointer;${s-1===k?'border-color:var(--gold)':''}">${esc(setTitle(s-1))}</label>`).join('')}</div>`:(!multi?`<p><span class="badge g">${esc(setTitle(my[0]-1))}</span></p>`:'');
- const tabs=multi?[['ov','Overview'],['lk','Lockers'],['py','Payments'],['ac','Activity']]:[['lk','Lockers'],['py','Payments'],['ac','Activity']];
+ const tabs=multi?[['ov','Overview'],['lk','Lockers']]:[['lk','Lockers']];
  app.innerHTML=`${brand()}<h1>${shop?esc(shop):'Set admin'}</h1><p class="mute sm">${multi?'You manage '+my.length+' sets · '+my.length*N+' lockers':'You manage '+N+' lockers'}</p>${chips}${seg(mtab,tabs,'setM')}${c}<button class="btn o" onclick="acct()">Account and sign out</button>`}
 function setM(t){mtab=t;admin()}
 function openSheet(i){if(!canManage(i))return;sel=i;renderSheet()}
@@ -499,7 +500,7 @@ function xCsv(){const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"',rows=
 const _owner=owner;
 owner=function(){_owner();if(otab==='ov')X.inject(X.dayCard(null)+X.chart()+X.pendCard(null)+X.compCard(null)+X.rateCard()+X.toolCard())};
 const _manager=manager;
-manager=function(){_manager();if(mtab!=='lk')return;const my=mySets(),k=my.includes(mset+1)?mset:my[0]-1;X.inject(X.dayCard(k)+X.pendCard(k)+X.compCard(k)+`<div class="card"><h2>QR posters</h2><button class="btn" onclick="xPosters(${k})">Print QR posters: ${esc(setTitle(k))}</button>${my.length>1?`<button class="btn o" onclick="xPostersMulti([${my.map(x=>x-1)}])">Print all ${my.length*N} QR codes</button>`:''}</div>`)};
+manager=function(){_manager();if(mtab!=='lk')return;const my=mySets(),k=my.includes(mset+1)?mset:my[0]-1;X.inject(X.pendCard(k)+X.compCard(k)+`<div class="card"><h2>QR posters</h2><button class="btn" onclick="xPosters(${k})">Print QR posters: ${esc(setTitle(k))}</button>${my.length>1?`<button class="btn o" onclick="xPostersMulti([${my.map(x=>x-1)}])">Print all ${my.length*N} QR codes</button>`:''}</div>`)};
 const _lockGrid=lockGrid;
 lockGrid=function(k){let n=[],c=[];for(let j=0;j<N;j++){if(db.oos[k*N+j])n.push(j+1);if(db.clean[k*N+j])c.push(j+1)}
  return _lockGrid(k)+(n.length?`<p class="err sm">🚫 Out of service: ${n.join(', ')}</p>`:'')+(c.length?`<p class="mute sm">🧹 Being cleaned: ${c.join(', ')}</p>`:'')};
