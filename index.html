@@ -335,7 +335,7 @@ setInterval(()=>{if(sync()){navSync();boxLive();if(page==='admin'){admin();if(se
 function mycard(i){const b=db.boxes[i];
  return `<div class="card"><div class="rowb"><div><p class="mute sm" style="margin:0">Hello,</p><h2 style="margin:0">${esc(b.name)}</h2><span class="badge g" style="margin-top:6px">${lab(i)}</span></div><span class="badge ${b.open?'':'f'}">${b.open?'Unlocked':'Locked'}</span></div>
  <div class="state">${lockIcon(b.open)}<div><b>${b.open?'Your locker is unlocked':'Your locker is locked'}</b><br><span class="mute sm">${b.open?'Close it when you’re done':'Only this phone can open it'}</span></div></div>
- <div class="dl"><div><span>Mobile</span><b>${esc(b.phone)}</b></div><div><span>Using since</span><b>${fmt(b.since)}</b></div><div><span>Time used</span><b>${dur(b.since)}</b></div><div><span>Paid</span><b>₹${b.paid||FEE} ✓</b></div><div><span>Receipt</span><b>${esc(b.pid||'-')}</b></div></div>${actions(i)}</div>`}
+ <div class="dl"><div><span>Mobile</span><b>${esc(b.phone)}</b></div><div><span>Using since</span><b>${fmt(b.since)}</b></div><div><span>Paid</span><b>₹${b.paid||FEE} ✓</b></div><div><span>Receipt</span><b>${esc(b.pid||'-')}</b></div></div>${actions(i)}</div>`}
 const who=()=>{const ph=dev.vphone,c=ph&&db.customers[ph];return c?c.name:''};
 function home(){
  const mine=db.boxes.map((b,i)=>i).filter(owned),scan=!mine.length||wantScan;
@@ -973,7 +973,7 @@ accList=function(){
 /* ---- Add Razorpay sheet ---- */
 function rzOpenForm(){const e=($('ge').value||'').trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(e)){$('gr').textContent='First enter the buyer’s Gmail.';return}rzOpen(encodeURIComponent(e))}
 function rzOpen(enc){const e=decodeURIComponent(enc),r=RZ()[e];
- $('sheet').innerHTML=`<div class="ov" onclick="closeSheet()"><div class="sheet" onclick="event.stopPropagation()"><div class="grab"></div><h2>💳 Razorpay for this shop</h2><p class="mute sm">This shop’s customer payments go straight to this Razorpay account, not to you. Cards, UPI and QR show up for customers automatically (they must be enabled in the shop’s Razorpay dashboard).</p><label>Key ID</label><input id="rk" autocomplete="off" placeholder="rzp_live_xxxxxxxx" value="${esc(r?r.keyId:'')}"><label>Key Secret</label><input id="rs" type="password" autocomplete="off" placeholder="From the shop’s Razorpay dashboard"><label>Admin PIN</label><input id="rp" type="password" autocomplete="off" placeholder="Your private PIN (set on the server)"><p class="mute sm">The secret goes only to your private server. It is never saved in this app’s data.</p><div class="err" id="re"></div><button class="btn" onclick="rzSave('${enc}')">Save Razorpay</button>${r?`<button class="btn r" onclick="rzDel('${enc}')">Disconnect</button>`:''}<button class="btn o" onclick="closeSheet()">Cancel</button></div></div>`}
+ $('sheet').innerHTML=`<div class="ov" onclick="closeSheet()"><div class="sheet" onclick="event.stopPropagation()"><div class="grab"></div><h2>💳 Add Razorpay</h2><p class="mute sm">This shop’s customer payments go straight to this Razorpay account, not to you. Cards, UPI and QR show up for customers automatically (they must be enabled in the shop’s Razorpay dashboard).</p><label>Key ID</label><input id="rk" autocomplete="off" placeholder="rzp_live_xxxxxxxx" value="${esc(r?r.keyId:'')}"><label>Key Secret</label><input id="rs" type="password" autocomplete="off" placeholder="From the shop’s Razorpay dashboard"><label>Admin PIN</label><input id="rp" type="password" autocomplete="off" placeholder="Your private PIN (set on the server)"><p class="mute sm">The secret goes only to your private server. It is never saved in this app’s data.</p><div class="err" id="re"></div><button class="btn" onclick="rzSave('${enc}')">Save Razorpay</button>${r?`<button class="btn r" onclick="rzDel('${enc}')">Disconnect</button>`:''}<button class="btn o" onclick="closeSheet()">Cancel</button></div></div>`}
 async function rzCall(action,body){
  const r=await fetch(SB_URL+'/functions/v1/rzp',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({action,...body})}),j=await r.json().catch(()=>({}));
  if(!r.ok)throw new Error(j.error||('Server error '+r.status+' (is the rzp function deployed?)'));return j}
@@ -1022,6 +1022,76 @@ owner=function(){_ow13();const V=VK(),occ=V.reduce((a,k)=>a+db.boxes.slice(k*N,k
 const _mg13=manager;
 manager=function(){_mg13();const my=mySets(),ks=my.map(x=>x-1),tot=capSum(ks),occ=ks.reduce((a,k)=>a+db.boxes.slice(k*N,k*N+capOf(k)).filter(b=>b.s==='full').length,0),shop=(db.sets[my[0]-1]||{}).shop||'My lockers';
  swapHero(heroHtml('🏪 '+esc(shop),'₹'+ks.reduce((a,k)=>a+setRev(k),0),'Total revenue · online payments',[occ,'In use'],[tot-occ,'Free'],['₹'+todayAmt(x=>ks.includes(X.si(x))),'Today']))};
+
+
+/* ===== v14: no shop-name field, Sold tab, hidden customer timer ===== */
+const _af2=accForm;
+accForm=function(){let h=_af2();if(stype==='priv')return h;
+ h=h.replace(/<label>Shop or library name \(required\)<\/label><input id="gn2"[^>]*>/,'<input id="gn2" type="hidden" value="">');
+ h=h.replace('<input id="ge" type="email" placeholder="buyer@gmail.com">','<input id="ge" type="email" placeholder="buyer@gmail.com" oninput="$(\'gn2\').value=this.value.split(\'@\')[0].replace(/[^A-Za-z0-9 ._-]/g,\'\').slice(0,40)">');
+ return h.replace('💳 Add Razorpay for this shop','💳 Add Razorpay')};
+const _sn=sellNow;
+sellNow=function(){_sn()};
+const soldHtml=accList;accList=()=>'';
+const _ow12=owner;
+owner=function(){_ow12();const s0=app.querySelector('.seg');if(!s0)return;
+ s0.outerHTML=seg(otab,[['ov','Overview'],['lk','Lockers'],['ac','Sell'],['sold','Sold']],'setO');
+ if(otab==='sold'){const t=stype;stype='pub';const h=soldHtml();stype=t;app.querySelector('.seg').insertAdjacentHTML('afterend',h)}};
+const _ac13=actions;
+actions=function(i){return _ac13(i).replace(/<div class="state"><div><span class="mute sm">Time used<\/span>[\s\S]*?<\/div><\/div>/,'')};
+setInterval(()=>{if(page==='admin'&&sel!==null&&role()&&!document.querySelector('#sheet input'))renderSheet()},30000);
+
+
+/* ===== v15: motion everywhere (customer, shop owner, main admin) ===== */
+(()=>{const st=document.createElement('style');st.textContent=`
+body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 20% 25%,rgba(233,200,120,.18),transparent 70%),radial-gradient(38% 34% at 80% 70%,rgba(53,208,221,.14),transparent 70%),radial-gradient(34% 30% at 70% 15%,rgba(122,162,255,.14),transparent 70%);animation:aur 20s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate3d(5%,4%,0) rotate(6deg) scale(1.08)}}
+#app.anim>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+#app.anim>*:nth-child(2){animation-delay:.05s}#app.anim>*:nth-child(3){animation-delay:.1s}#app.anim>*:nth-child(4){animation-delay:.15s}#app.anim>*:nth-child(5){animation-delay:.2s}#app.anim>*:nth-child(n+6){animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+#app.anim .tile{animation:tpop .45s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes tpop{from{opacity:0;transform:scale(.4) rotate(-8deg)}to{opacity:1;transform:none}}
+.card,.stat,.vst>div,.buyer{transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover,.stat:hover,.buyer:hover{transform:translateY(-3px);box-shadow:0 16px 34px var(--glow),var(--sh);border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.tile{transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-4px) scale(1.07);box-shadow:0 10px 22px var(--glow)}
+.btn{position:relative;overflow:hidden}
+.btn:not(.o):not(.g):not(.r)::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sweep 4.2s ease-in-out infinite}
+@keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.tog.go{animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 14px 34px rgba(61,220,151,.5),inset 0 1px 0 rgba(255,255,255,.5)}}
+.vh{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+.vh::after{background:linear-gradient(90deg,transparent,#f3dc9d,transparent);background-size:200% 100%;animation:gl 3.2s linear infinite}
+@keyframes gl{to{background-position:-200% 0}}
+.vbig{background-size:200% 100%;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.vp.gd{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 16px rgba(233,200,120,.8)}}
+.badge.f{animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.72}}
+.led{animation:pulse 1.4s infinite alternate}
+.fr path{animation:corner 1.6s ease-in-out infinite alternate}
+@keyframes corner{to{stroke:#fff3c9;filter:drop-shadow(0 0 5px #e9c878)}}
+nav button.on svg{animation:navb .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes navb{from{transform:translateY(8px) scale(.6)}to{transform:none}}
+.seg button{transition:background .25s,color .25s,transform .15s}.seg button:active{transform:scale(.94)}
+.customer-hero h1{background:linear-gradient(100deg,var(--ink),var(--gold),var(--ink));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 6s linear infinite}
+.sbox{animation:rise .5s both}
+.bars i{transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.9,.3,1) both}
+@keyframes grow{from{transform:scaleY(0)}}
+.strip i{animation:tpop .4s both}
+.toast{animation:tin .45s cubic-bezier(.2,1.4,.4,1)}
+`;document.head.appendChild(st)})();
+function decorate(){
+ document.querySelectorAll('.tile').forEach((t,i)=>t.style.animationDelay=Math.min(i,40)*22+'ms');
+ document.querySelectorAll('.stat b,.vbig,.vm b,.vst b').forEach(e=>{const m=/^(₹)?(\d+)$/.exec(e.textContent.trim());if(!m)return;const to=+m[2];if(to<1||to>1e7)return;const t0=performance.now(),d=Math.min(1100,350+to*3);
+  (function f(n){const k=Math.min(1,(n-t0)/d),v=Math.round(to*(1-Math.pow(1-k,3)));e.textContent=(m[1]||'')+v;if(k<1)requestAnimationFrame(f)})(t0)})}
+function playAnim(){const a=document.getElementById('app');if(!a)return;a.classList.remove('anim');void a.offsetWidth;a.classList.add('anim');decorate();clearTimeout(playAnim.t);playAnim.t=setTimeout(()=>a.classList.remove('anim'),1200)}
+const _rt15=route;route=function(){_rt15();playAnim()};
+const _so15=setO;setO=function(k){_so15(k);playAnim()};
+const _sm15=setM;setM=function(k){_sm15(k);playAnim()};
 
 initAuth();
 </script>
