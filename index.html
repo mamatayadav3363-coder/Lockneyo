@@ -131,9 +131,6 @@ body{background-color:var(--bg);background-image:radial-gradient(620px 300px at 
 .dev{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.dev:last-child{border:0}
 .dev b{flex:1}.dev .dot{width:12px;height:12px;border-radius:50%;flex:none}
 .dot.on{background:var(--free);box-shadow:0 0 8px var(--free)}.dot.off{background:var(--full)}.dot.nv{background:var(--mute)}
-.ev{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.ev:last-child{border:0}
-.ev time{color:var(--mute);font-size:12px;min-width:46px;padding-top:2px}
-.ev.ok b{color:var(--free)}.ev.er b{color:var(--full)}.ev.wt b{color:var(--amber)}
 .mon{border:1.5px solid var(--gold);background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 9%,var(--panel)),var(--panel))}
 .mon .two .btn{font-size:14px;padding:11px}
 
@@ -147,6 +144,111 @@ body{background-color:var(--bg);background-image:radial-gradient(620px 300px at 
 }
 
 .strip{display:grid;grid-template-columns:repeat(25,1fr);gap:2px;margin:10px 0 4px}.strip i{aspect-ratio:1;border-radius:3px;background:var(--free);opacity:.85}.strip i.f{background:var(--full);opacity:1}.strip i.p{background:var(--amber);opacity:1}
+
+@media (max-width:600px){
+ body{font-size:15px}
+ main{width:100%;max-width:none;margin:0;padding:10px 12px calc(104px + env(safe-area-inset-bottom,0px));border:0;border-radius:0;min-height:100vh}
+ h1{font-size:25px;margin:10px 0 4px}
+ h2{font-size:18px}
+ .brand{min-height:42px;font-size:18px}
+ .brand svg{width:34px;height:34px}
+ .card{border-radius:17px;padding:14px;margin-top:10px}
+ .stats{gap:7px;margin:10px 0}
+ .stat{min-width:0;padding:8px 8px;border-radius:12px;text-align:center}
+ .stat b{font-size:21px}
+ .scan{border-radius:18px;margin:10px 0 5px}
+ .cam{aspect-ratio:4/3}
+ .hole,.fr{inset:14%}
+ .fr{width:72%;height:72%}
+ .ln{left:17%;right:17%;top:17%}
+ @keyframes sc{to{top:83%}}
+ .two{gap:7px}
+ .two .btn{min-width:0;padding:12px 8px;font-size:14px}
+ .btn{min-height:48px;margin-top:10px;padding:12px;border-radius:13px}
+ input,select{min-height:48px;font-size:16px}
+ label{margin-top:11px}
+ .door-wrap{width:132px;height:164px;margin:12px auto 8px}
+ .tog{min-height:66px;padding:11px 12px;border-radius:16px}
+ .tog .ic{width:42px;height:42px}
+ .tog b{font-size:17px}
+ .rel{min-height:48px;padding:11px}
+ .seg{margin:8px 0}
+ .seg button{padding:9px 3px;font-size:13px}
+ .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .tile{border-radius:11px;font-size:17px}
+ .tile small{font-size:9px}
+ .dl{gap:7px}
+ .dl div{padding:7px 9px;min-width:0}
+ .dl b{font-size:13px}
+ .chips{gap:6px}
+ .chips label{padding:7px 10px;font-size:12px}
+ .rowb{gap:8px}
+ .sheet{max-height:88vh;border-radius:22px 22px 0 0;padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+ .qrbox{max-width:calc(100vw - 52px);padding:12px}
+ nav{height:calc(64px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -8px 24px rgba(13,20,39,.10)}
+ nav button{min-height:64px;padding:7px 2px 5px;font-size:11px}
+ nav svg{width:22px;height:22px}
+ .toast{top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;padding:11px 12px}
+ #xs{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;max-width:calc(100vw - 16px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .bars{height:110px}
+ .bars>div{font-size:9px}
+ .qk{gap:5px}
+ .sm2{min-height:38px;padding:7px 9px}
+}
+@media (max-width:350px){
+ main{padding-inline:8px}
+ h1{font-size:23px}
+ .card{padding:12px}
+ .stat b{font-size:19px}
+ .grid{gap:4px}
+ .tile{font-size:16px}
+ .tile small{font-size:8px}
+ .dl{grid-template-columns:1fr}
+ .tog b{font-size:16px}
+}
+
+.customer-hero{position:relative;overflow:hidden;margin:16px 0 12px;padding:20px 18px;border:1px solid color-mix(in srgb,var(--gold) 42%,var(--line));border-radius:22px;background:radial-gradient(300px 170px at 100% 0%,var(--glow),transparent 75%),linear-gradient(145deg,color-mix(in srgb,var(--panel) 92%,var(--info)),var(--panel));box-shadow:var(--sh);animation:customerRise .5s both}
+.customer-hero:after{content:"";position:absolute;right:-28px;bottom:-48px;width:132px;height:132px;border:1px solid color-mix(in srgb,var(--gold) 22%,transparent);border-radius:50%;box-shadow:0 0 0 14px color-mix(in srgb,var(--gold) 6%,transparent),0 0 0 30px color-mix(in srgb,var(--gold) 4%,transparent);pointer-events:none}
+.customer-kicker{display:flex;align-items:center;gap:8px;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.customer-kicker i{width:8px;height:8px;border-radius:50%;background:var(--free);box-shadow:0 0 9px var(--free)}
+.customer-hero h1{font-size:26px;margin:9px 0 3px;letter-spacing:-.04em}
+.customer-hero p{position:relative;z-index:1;margin:0;color:var(--mute);font-size:14px}
+.hero-pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.hero-pills span{padding:5px 10px;border:1px solid var(--line);border-radius:20px;background:color-mix(in srgb,var(--panel) 78%,transparent);font-size:11px;font-weight:700;color:var(--ink)}
+.scan{animation:customerRise .55s .06s both}
+.scan:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px var(--glow),var(--sh)}
+.door-wrap.locker-door{border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:0 14px 36px rgba(0,0,0,.24),0 0 0 7px var(--glow);animation:doorArrive .55s cubic-bezier(.2,.8,.2,1) both}
+.locker-title{font-size:25px!important;letter-spacing:-.035em}
+.locker-status{margin:0 auto 6px}
+.booking-card{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--gold) 24%,var(--line));animation:customerRise .45s .08s both}
+.booking-card h2{letter-spacing:-.02em}
+.booking-card input{transition:border-color .2s,box-shadow .2s,background .2s}
+.booking-card input:focus{box-shadow:0 0 0 4px var(--glow);background:var(--panel)}
+.booking-card .btn:not(.o){background:linear-gradient(110deg,#f3dc9d,#d7b55f 48%,#f3dc9d);background-size:200% 100%;box-shadow:0 8px 20px var(--glow);transition:background-position .35s,transform .15s,box-shadow .2s}
+.booking-card .btn:not(.o):hover{background-position:100% 0;box-shadow:0 10px 24px var(--glow)}
+.customer-login{max-width:460px;margin:30px auto 0;padding:24px 20px 20px;text-align:center;border:1px solid color-mix(in srgb,var(--gold) 38%,var(--line));border-radius:24px;background:radial-gradient(300px 180px at 50% 0%,var(--glow),transparent 75%),linear-gradient(160deg,var(--panel),color-mix(in srgb,var(--panel) 88%,var(--info)));box-shadow:0 0 0 5px color-mix(in srgb,var(--glow) 58%,transparent),var(--sh);animation:loginReveal .65s cubic-bezier(.2,.8,.2,1) both}
+.customer-login .login-mark{display:grid;place-items:center;width:88px;height:88px;margin:0 auto 16px;border:1px solid color-mix(in srgb,var(--gold) 58%,transparent);border-radius:27px;background:linear-gradient(145deg,color-mix(in srgb,var(--gold) 20%,var(--panel)),var(--panel));box-shadow:0 8px 24px var(--glow);animation:markPop .7s .12s both}
+.customer-login h1{margin:9px 0 6px;font-size:27px;letter-spacing:-.04em}
+.customer-login p{max-width:340px;margin:0 auto 12px;color:var(--mute);font-size:14px}
+.customer-login .btn{margin-top:16px}
+.sheet.login-sheet{animation:loginReveal .42s cubic-bezier(.2,.85,.25,1) both}
+.sheet.login-sheet h2{letter-spacing:-.025em}
+@keyframes customerRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes doorArrive{from{opacity:0;transform:translateY(12px) rotateX(8deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+@keyframes loginReveal{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes markPop{from{opacity:0;transform:scale(.72) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@media (max-width:600px){
+ .customer-hero{margin:12px 0 10px;padding:17px 15px;border-radius:19px}
+ .customer-hero h1{font-size:24px}
+ .hero-pills{margin-top:10px}
+ .booking-card{padding:16px}
+ .customer-login{margin:22px 2px 0;padding:22px 16px 18px}
+ .customer-login .login-mark{width:80px;height:80px;border-radius:24px}
+ .customer-login h1{font-size:25px}
+}
+@media (prefers-reduced-motion:reduce){
+ .customer-hero,.scan,.booking-card,.door-wrap.locker-door,.customer-login,.customer-login .login-mark,.sheet.login-sheet{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -162,6 +264,7 @@ body{background-color:var(--bg);background-image:radial-gradient(620px 300px at 
 <div id="splash" onclick="endSplash()"><div class="sl" id="sl"></div><div class="wm">Lock Neyo</div><div class="tg">Smart lockers. No keys, no queues.</div><div class="bar"><i></i></div></div>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* Put your website address here once it is hosted, e.g. 'https://lockneyo.com/'. QR codes then use it. Empty = this page's own address. */
 const SITE='https://mamatayadav3363-coder.github.io/Lockneyo/';
@@ -171,15 +274,36 @@ const N=25,KEY='lockNewV5',DEV='lockNewDeviceV5';let FEE=20;const okp=p=>!p.st||
 const API='';
 /* Paste your Supabase Project URL and anon key between the quotes. Empty = demo mode (only this browser). */
 const SB_URL='https://jcbbwbrjuabnvvkbcmrj.supabase.co',SB_KEY='sb_publishable_Ai57skmTifDNNBDgAI1Ckw_0cH0v0pl';
+const authClient=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+let authEmail='';
 async function server(path,body){if(!API)return;try{await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch(e){}}
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let db=ld(KEY,null)||{sets:[{uses:0}],boxes:Array.from({length:N},()=>({s:'free',open:false})),logs:[],pays:[],access:[],audit:[]};
-db.customers=db.customers||{};db.rate=db.rate||{base:20,hrs:2,hr:10};FEE=db.rate.base;db.oos=db.oos||{};db.clean=db.clean||{};db.comps=db.comps||[];db.links=db.links||{};db.owner=OWNER;db.access=(db.access||[]).filter(a=>a.set>=1&&a.set<=db.sets.length);let dev=ld(DEV,{p:[]});if(!dev.p)dev.p=[];
+let db=ld(KEY,null)||{sets:[{uses:0}],boxes:Array.from({length:N},()=>({s:'free',open:false})),pays:[],access:[]};
+db.customers=db.customers||{};db.pays=db.pays||[];db.rate=db.rate||{base:20,hrs:2,hr:10};FEE=db.rate.base;db.oos=db.oos||{};db.clean=db.clean||{};db.comps=db.comps||[];db.links=db.links||{};db.owner=OWNER;db.access=(db.access||[]).filter(a=>a.set>=1&&a.set<=db.sets.length);let dev=ld(DEV,{p:[]});if(!dev.p)dev.p=[];
 let wantScan=false,flow={},otp=null,toastT,stream=null,raf=0,det=null,cv=null,page='home',sel=null,splashOn=true,last=JSON.stringify(db);
 const $=i=>document.getElementById(i);
 const save=()=>{db._ts=Date.now();sv(KEY,db);sv(DEV,dev);last=JSON.stringify(db);xPush()};
-const sync=()=>{try{const r=localStorage.getItem(KEY);if(r&&r!==last){last=r;db=JSON.parse(r);db.customers=db.customers||{};db.rate=db.rate||{base:20,hrs:2,hr:10};FEE=db.rate.base;db.oos=db.oos||{};db.clean=db.clean||{};db.comps=db.comps||[];db.links=db.links||{};db.owner=OWNER;db.access=(db.access||[]).filter(a=>a.set>=1&&a.set<=db.sets.length);return true}}catch(e){}return false};
+function cleanupLegacyData(){
+ let changed=false;
+ const cash=(db.pays||[]).filter(p=>String(p.method||'').toLowerCase()==='cash');
+ const cashIds=new Set(cash.map(p=>p.id));
+ cash.forEach(p=>{
+  const b=db.boxes[p.box-1],c=db.customers[p.phone];
+  if(p.st!=='pending'&&p.st!=='rejected'&&c)c.paid=Math.max(0,(c.paid||0)-p.amt);
+  if(b&&b.pid===p.id){
+   delete b.pid;
+   changed=true;
+    if(b.hold){db.boxes[p.box-1]={s:'free',open:false};delete dev[p.box-1];if(c&&!p.kind)c.visits=Math.max(0,(c.visits||0)-1)}
+  }
+ });
+ if(cash.length){db.pays=db.pays.filter(p=>!cashIds.has(p.id));changed=true}
+  (db.boxes||[]).forEach((b,i)=>{if(b.hold){db.boxes[i]={s:'free',open:false};delete dev[i];changed=true}});
+ if(db.logs){delete db.logs;changed=true}
+ if(db.audit){delete db.audit;changed=true}
+ return changed;
+}
+const sync=()=>{try{const r=localStorage.getItem(KEY);if(r&&r!==last){last=r;db=JSON.parse(r);db.customers=db.customers||{};db.pays=db.pays||[];db.rate=db.rate||{base:20,hrs:2,hr:10};FEE=db.rate.base;db.oos=db.oos||{};db.clean=db.clean||{};db.comps=db.comps||[];db.links=db.links||{};db.owner=OWNER;db.access=(db.access||[]).filter(a=>a.set>=1&&a.set<=db.sets.length);if(cleanupLegacyData())save();return true}}catch(e){}return false};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mask=p=>p.slice(0,2)+'••••••'+p.slice(-2);
 const fmt=t=>new Date(t).toLocaleString('en-IN',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'});
@@ -189,12 +313,15 @@ const logo=s=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" role="img" ar
 const brand=()=>`<div class="brand">${logo(36)}Lock Neyo${me()?`<button class="chip" onclick="myAcct()">${esc(me()[0].toUpperCase())}</button>`:''}</div>`;
 const dur=t=>{const m=Math.max(0,Math.floor((Date.now()-t)/60000));return m<60?m+' min':Math.floor(m/60)+'h '+m%60+'m'};
 const lockIcon=o=>`<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="${o?'var(--free)':'url(#lg)'}"/><rect x="17" y="29" width="30" height="21" rx="6" fill="${o?'var(--onfree)':'#0a0f1e'}"/><path d="${o?'M23 29v-6a9 9 0 0 1 17-4':'M23 29v-6a9 9 0 0 1 18 0v6'}" fill="none" stroke="${o?'var(--onfree)':'#0a0f1e'}" stroke-width="5" stroke-linecap="round"/></svg>`;
-function log(i,m){db.logs.unshift({t:Date.now(),b:i+1,m});db.logs=db.logs.slice(0,60)}
 function toast(m){clearTimeout(toastT);document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);toastT=setTimeout(()=>d.remove(),6000)}
 function endSplash(){splashOn=false;$('splash').classList.add('out');setTimeout(()=>$('splash')?.remove(),700)}
 $('sl').innerHTML=logo(104);setTimeout(endSplash,2900);
 function route(){stopScan();closeSheet();sync();const h=location.hash.slice(1);flow={};page='home';wantScan=false;
- if(/^box-\d+(-\d+)?$/.test(h)){const m=/^box-(\d+)(?:-(\d+))?$/.exec(h),g=m[2]?(+m[1]-1)*N+(+m[2]-1):+m[1]-1;if(g>=0&&g<db.boxes.length&&(!m[2]||+m[2]<=capOf(+m[1]-1))&&allowedSet(setOf(g))){page='box';box(g)}else{home();toast('That set or locker is not available.')}}
+ if(/^box-\d+(-\d+)?$/.test(h)){
+  const m=/^box-(\d+)(?:-(\d+))?$/.exec(h),g=m[2]?(+m[1]-1)*N+(+m[2]-1):+m[1]-1;
+  if(g>=0&&g<db.boxes.length&&(!m[2]||+m[2]<=capOf(+m[1]-1))&&allowedSet(setOf(g))){page='box';box(g)}
+  else{home();toast('That set or locker is not available.')}
+ }
  else if(h==='pay'){page='pay';pay()}
  else if(h==='me'){page='me';acctPage()}
  else if(h==='admin'){page='admin';admin()}
@@ -214,22 +341,16 @@ function home(){
  const mine=db.boxes.map((b,i)=>i).filter(owned),scan=!mine.length||wantScan;
  app.innerHTML=brand()+(mine.length?`<h1>Your locker${mine.length>1?'s':''}</h1>`+mine.map(mycard).join(''):'')+
  (mine.length&&!wantScan?`<button class="btn o" onclick="wantScan=true;home()">Scan another locker</button>`:'')+
- (scan?`${mine.length?'<h2 style="margin-top:22px">Scan another locker</h2>':'<h1>Scan a locker QR</h1><p class="mute">Point your camera at the code on the locker door.</p>'}
+ (scan?`${mine.length?'<h2 style="margin-top:22px">Scan another locker</h2>':'<div class="customer-hero"><div class="customer-kicker"><i></i>Smart lockers · keyless access</div><h1>Scan. Store. Go.</h1><p>Scan the QR code on your locker to get started.</p><div class="hero-pills"><span>Secure QR access</span><span>Quick checkout</span></div></div>'}
  <div class="scan"><video id="cam" class="cam" muted playsinline></video><div class="hole"></div><svg class="fr" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 14V4Q0 0 4 0H14M86 0H96Q100 0 100 4V14M100 86V96Q100 100 96 100H86M14 100H4Q0 100 0 96V86"/></svg><i class="ln"></i></div>
- <p class="mute sm" id="cst">Starting camera…</p>
- <details class="card"><summary>Camera not working?</summary><label>Locker code (printed under the QR)</label><input id="mn" maxlength="8" placeholder="e.g. 2-5"><button class="btn o" onclick="manual()">Continue</button></details>`:'');
+ <p class="mute sm" id="cst">Starting camera…</p>`:'');
  if(scan)setTimeout(startScan,splashOn?2400:0)}
-function manual(){const v=$('mn').value.trim(),m=/^(\d+)\s*[-–]\s*(\d+)$/.exec(v);let a,n;
- if(m){a=+m[1];n=+m[2]}else if(/^\d+$/.test(v)&&db.sets.length===1){a=1;n=+v}else{$('cst').textContent='Enter the locker code printed under the QR, for example 2-5.';return}
- if(!(a>=1&&a<=db.sets.length)||!(n>=1&&n<=capOf(a-1))){$('cst').textContent='That locker code does not exist.';return}
- if(!allowedSet(a)){$('cst').textContent='That locker is not assigned to you.';return}
- go('box-'+a+'-'+n)}
 function stopScan(){cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
 async function startScan(){const v=$('cam');if(!v||stream)return;
  try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
   if(!$('cam')){s.getTracks().forEach(t=>t.stop());return}
   stream=s;v.srcObject=s;await v.play();$('cst').textContent='Looking for a QR code…';tick()}
- catch(e){stream=null;if($('cst'))$('cst').textContent='Camera unavailable. Allow access, or enter the locker number below.'}}
+ catch(e){stream=null;if($('cst'))$('cst').textContent='Camera unavailable. Allow camera access and reload this page.'}}
 function tick(){const v=$('cam');if(!v||!stream)return;
  if(v.readyState>=2){
   if(window.BarcodeDetector){det=det||new BarcodeDetector({formats:['qr_code']});det.detect(v).then(r=>r[0]&&found(r[0].rawValue)).catch(()=>{})}
@@ -239,14 +360,13 @@ function found(t){const m=/box-(\d+)-(\d+)/.exec(t);if(m&&!allowedSet(+m[1])){if
 
 /* Locker page after scanning */
 function box(i){const b=db.boxes[i],mine=owned(i);let body;
- if(flow.step==='vo')body=`<h2>Verify your number</h2><p class="mute">We sent a 6-digit code to ${mask(flow.phone)}. It’s valid for 10 minutes.</p><input class="otp" id="ot" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><div class="err" id="er"></div><button class="btn" onclick="verifyClaim(${i})">Verify</button><button class="btn o" onclick="flow={};otp=null;box(${i})">Back</button>`;
- else if(flow.step==='pay')body=`<h2>Pay to start</h2><p class="mute sm">${esc(flow.name)} · ${esc(flow.phone)}</p><p style="font-size:38px;font-weight:800;margin:6px 0 2px">₹${FEE}</p><p class="mute sm">First ${db.rate.hrs} hours included, then ₹${db.rate.hr} per hour (paid when you release). Open and close as often as you like.</p><div class="two"><button class="btn" onclick="payNow(${i},'Cash')">Pay cash</button><button class="btn" onclick="payNow(${i},'Online')">Pay online</button></div><button class="btn o" onclick="flow={};box(${i})">Back</button>`;
+ if(flow.step==='pay')body=`<h2>Pay online to start</h2><p class="mute sm">${esc(flow.name)} · ${esc(flow.phone)}</p><p style="font-size:38px;font-weight:800;margin:6px 0 2px">₹${FEE}</p><p class="mute sm">First ${db.rate.hrs} hours included, then ₹${db.rate.hr} per hour (paid when you release). Open and close as often as you like.</p><button class="btn" onclick="payNow(${i})">Pay online</button><button class="btn o" onclick="flow={};box(${i})">Back</button>`;
  else if(flow.step==='otp')body=`<h2>Verify it’s you</h2><p class="mute">We sent a 6-digit code to ${mask(flow.phone)}. It’s valid for 10 minutes.</p><input class="otp" id="ot" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><div class="err" id="er"></div><button class="btn" onclick="checkOtp(${i})">Verify</button>`;
  else if(mine)body=ctrl(i);
  else if(b.s==='free')body=`<h2>This locker is available</h2><p class="mute">Enter your details, then pay ₹${FEE} to start.</p><label>Your name</label><input id="nm" autocomplete="name" value="${esc(who())}"><label>Mobile number</label><input id="ph" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit number" value="${esc(dev.vphone||'')}"><div class="err" id="er"></div><button class="btn" onclick="claim(${i})">Continue to payment</button>`;
  else body=`<h2>This locker is already occupied</h2><p class="mute">Someone is using it right now, so it can’t be opened. Please scan another locker.</p><button class="btn o" onclick="sendOtp(${i})">This is my locker</button>`;
- app.innerHTML=`${brand()}<div class="door-wrap"><i class="led ${b.s==='full'&&!b.open?'':'on'}"></i><div class="inside">${b.s==='full'?'📦':''}</div><div class="door ${b.open?'open':''}"></div></div>
- <h1 style="text-align:center;margin:8px 0 6px">${lab(i)}</h1><div style="text-align:center"><span class="badge ${b.s==='full'?'f':''}" style="font-size:16px;padding:5px 18px">${b.s==='full'?'Occupied':'Available'}</span> ${mine?`<span class="badge g">${b.open?'Unlocked':'Locked'}</span>`:''}</div>${mine&&!flow.step?customerCard(b.phone):''}<div class="card">${body}</div>`}
+ app.innerHTML=`${brand()}<div class="door-wrap locker-door"><i class="led ${b.s==='full'&&!b.open?'':'on'}"></i><div class="inside">${b.s==='full'?'📦':''}</div><div class="door ${b.open?'open':''}"></div></div>
+ <h1 class="locker-title" style="text-align:center;margin:8px 0 6px">${lab(i)}</h1><div class="locker-status" style="text-align:center"><span class="badge ${b.s==='full'?'f':''}" style="font-size:16px;padding:5px 18px">${b.s==='full'?'Occupied':'Available'}</span> ${mine?`<span class="badge g">${b.open?'Unlocked':'Locked'}</span>`:''}</div>${mine&&!flow.step?customerCard(b.phone):''}<div class="card booking-card">${body}</div>`}
 function actions(i){const b=db.boxes[i];
  const lockSvg='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',openSvg='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>';
  return (b.open?`<button class="tog" onclick="setOpen(${i},false)"><span class="ic">${lockSvg}</span><span><b>Lock locker</b><small>Door is open. Tap to close it</small></span></button>`:`<button class="tog go" onclick="setOpen(${i},true)"><span class="ic">${openSvg}</span><span><b>Unlock locker</b><small>Door is locked. Tap to open it</small></span></button>`)+`<button class="rel" onclick="releaseAsk(${i})"><svg viewBox="0 0 24 24"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg>I’m done, release locker</button><p class="relnote">Already paid. Releasing frees the locker for the next person.</p>`}
@@ -255,25 +375,18 @@ function customerCard(ph){const c=db.customers[ph];if(!c)return '';return `<div 
 function claim(i){sync();if(db.boxes[i].s!=='free'){box(i);toast('Someone just took this locker.');return}
  const name=$('nm').value.trim(),phone=$('ph').value.trim();
  if(name.length<2||!/^[6-9]\d{9}$/.test(phone)){$('er').textContent='Enter your name and a valid 10-digit mobile number.';return}
- if(dev.vphone===phone){flow={step:'pay',name,phone};box(i);return}
- const code=String(Math.floor(100000+Math.random()*900000));otp={i,code,exp:Date.now()+600000,tries:0,phone,name,kind:'claim'};flow={step:'vo',name,phone};box(i);
- toast('Demo SMS to '+phone+': your OTP is '+code)}
-function verifyClaim(i){const v=$('ot').value.trim();
- if(!otp||otp.kind!=='claim'||Date.now()>otp.exp){$('er').textContent='This code has expired. Go back and try again.';return}
- if(otp.tries>=3){$('er').textContent='Too many wrong attempts. Go back and try again.';return}
- if(v!==otp.code){otp.tries++;$('er').textContent='Wrong code. '+(3-otp.tries)+' attempts left.';return}
- dev.vphone=otp.phone;flow={step:'pay',name:otp.name,phone:otp.phone};otp=null;save();box(i)}
-function payNow(i,m){sync();if(db.boxes[i].s!=='free'){flow={};box(i);toast('Someone just took this locker.');return}
+ flow={step:'pay',name,phone};box(i)}
+function payNow(i){sync();if(db.boxes[i].s!=='free'){flow={};box(i);toast('Someone just took this locker.');return}
  const name=flow.name,phone=flow.phone;if(!name||!phone){flow={};box(i);return}
  document.querySelectorAll('.two .btn').forEach(x=>x.disabled=true);
  setTimeout(()=>{sync();const b=db.boxes[i];if(b.s!=='free'){flow={};box(i);toast('Someone just took this locker.');return}
   const id='P'+Date.now().toString(36).toUpperCase();
   const c=db.customers[phone]||(db.customers[phone]={name,visits:0,paid:0,since:Date.now()});c.name=name;c.visits++;c.paid+=FEE;dev.phone=phone;dev.vphone=phone;if(me())db.links[me()]=phone;
-  db.pays.unshift({id,t:Date.now(),box:i+1,name,phone,amt:FEE,method:m});dev.p.push(id);
+  db.pays.unshift({id,t:Date.now(),box:i+1,name,phone,amt:FEE,method:'Online',st:'ok'});dev.p.push(id);
   const t=tok();Object.assign(b,{s:'full',open:true,out:false,name,phone,tok:t,since:Date.now(),paid:FEE,pid:id});dev[i]=t;
-  db.sets[setOf(i)-1].uses++;log(i,'₹'+FEE+' paid ('+m+') by '+name+'. Locker unlocked');flow={};save();
-  server('/api/pay',{locker:i+1,phone,amount:FEE,method:m,receipt:id});server('/api/locker/'+(i+1)+'/unlock',{});
-  box(i);toast('Payment received. Your locker is unlocked.')},m==='Online'?1200:400)}
+  db.sets[setOf(i)-1].uses++;flow={};save();
+  server('/api/pay',{locker:i+1,phone,amount:FEE,method:'Online',receipt:id});server('/api/locker/'+(i+1)+'/unlock',{});
+  box(i);toast('Payment received. Your locker is unlocked.')},1200)}
 function sendOtp(i){sync();const b=db.boxes[i];if(b.s!=='full'){box(i);return}
  const code=String(Math.floor(100000+Math.random()*900000));
  otp={i,code,exp:Date.now()+600000,tries:0};flow={step:'otp',phone:b.phone};box(i);
@@ -282,50 +395,38 @@ function checkOtp(i){const v=$('ot').value.trim();
  if(!otp||otp.i!==i||Date.now()>otp.exp){$('er').textContent='This OTP has expired. Request a new one.';return}
  if(otp.tries>=3){$('er').textContent='Too many wrong attempts. Try again later.';return}
  if(v!==otp.code){otp.tries++;$('er').textContent='Wrong OTP. '+(3-otp.tries)+' attempts left.';return}
- otp=null;const b=db.boxes[i],t=tok();b.tok=t;dev[i]=t;dev.vphone=b.phone;log(i,'Owner verified on a new device');save();flow={};box(i)}
-function setOpen(i,o){sync();if(!owned(i))return;db.boxes[i].open=o;log(i,o?'Owner unlocked':'Owner locked');save();server('/api/locker/'+(i+1)+(o?'/unlock':'/lock'),{});page==='home'?home():box(i)}
+ otp=null;const b=db.boxes[i],t=tok();b.tok=t;dev[i]=t;dev.vphone=b.phone;save();flow={};box(i)}
+function setOpen(i,o){sync();if(!owned(i))return;db.boxes[i].open=o;save();server('/api/locker/'+(i+1)+(o?'/unlock':'/lock'),{});page==='home'?home():box(i)}
 function releaseAsk(i){if(!owned(i))return;$('sheet').innerHTML=`<div class="ov" onclick="closeSheet()"><div class="sheet" onclick="event.stopPropagation()"><div class="grab"></div><h2>Release ${lab(i)}?</h2><p class="mute">Make sure you have taken all your items. After releasing, this locker becomes empty and you can no longer open it.</p><button class="btn r" onclick="release(${i})">Yes, release it</button><button class="btn o" onclick="closeSheet()">Cancel</button></div></div>`}
 function release(i){sync();if(!owned(i))return;closeSheet();
- const b=db.boxes[i];log(i,b.name+' released the locker');db.boxes[i]={s:'free',open:false};delete dev[i];flow={};otp=null;save();server('/api/locker/'+(i+1)+'/release',{});
+ const b=db.boxes[i];db.boxes[i]={s:'free',open:false};delete dev[i];flow={};otp=null;save();server('/api/locker/'+(i+1)+'/release',{});
  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}page='home';navSync();
  app.innerHTML=`${brand()}<div class="card" style="text-align:center;margin-top:40px"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="none" stroke="var(--free)" stroke-width="5" class="ck"/><path d="M26 43l11 11 22-24" fill="none" stroke="var(--free)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="ck2"/></svg><h2 style="margin-top:12px">Locker released</h2><p class="mute">Thank you. The locker is available again for the next person.</p><button class="btn" onclick="go('')">Done</button></div>`}
 
 /* Payments */
-let pv=null;
 const rr=()=>page==='me'?acctPage():pay();
-function numGate(why){
- if(pv)return `<div class="card"><h2>Verify your number</h2><p class="mute sm">We sent a 6-digit code to ${mask(pv.phone)}. It’s valid for 10 minutes.</p><input class="otp" id="lo" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><div class="err" id="er"></div><button class="btn" onclick="verifyLookup()">Verify</button><button class="btn o" onclick="pv=null;rr()">Back</button></div>`;
- if(!dev.vphone)return `<div class="card"><h2>Enter your mobile number</h2><p class="mute sm">${why}</p><label>Mobile number</label><input id="lp" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number"><div class="err" id="er"></div><button class="btn" onclick="lookup()">Send code</button></div>`;
- return ''}
-function lookup(){const v=$('lp').value.trim();if(!/^[6-9]\d{9}$/.test(v)){$('er').textContent='Enter a valid 10-digit mobile number.';return}
- const code=String(Math.floor(100000+Math.random()*900000));pv={phone:v,code,exp:Date.now()+600000,tries:0};rr();toast('Demo SMS to '+v+': your OTP is '+code)}
-function verifyLookup(){const v=$('lo').value.trim();
- if(!pv||Date.now()>pv.exp){pv=null;rr();return}
- if(pv.tries>=3){$('er').textContent='Too many wrong attempts. Go back and try again.';return}
- if(v!==pv.code){pv.tries++;$('er').textContent='Wrong code. '+(3-pv.tries)+' attempts left.';return}
- dev.vphone=pv.phone;pv=null;if(page==='me'&&me()&&!role())db.links[me()]=dev.vphone;save();rr()}
-function forget(){delete dev.vphone;pv=null;save();rr()}
-function pay(){const ph=dev.vphone,c=ph&&db.customers[ph];let h=numGate('Enter the mobile number you use at the locker. We send a code to confirm it is you.');
+function forget(){delete dev.vphone;save();rr()}
+function pay(){const ph=me()?(db.links[me()]||''):dev.vphone;if(me())dev.vphone=ph;const c=ph&&db.customers[ph];let h=numGate('Enter the mobile number you use at the locker. We send a code to confirm it is you.');
  if(!h){
   if(!c)h=VIP.empty(ph);
-  else{const m=db.pays.filter(p=>p.phone===ph);h=VIP.wallet(c,ph,m)+VIP.note(m)+`<div class="card"><div class="rowb"><h2>🧾 Payments</h2><span class="mute sm">${m.length} receipt${m.length===1?'':'s'}</span></div>${m.length?m.map(VIP.rcpt).join(''):'<p class="mute">No payments yet.</p>'}</div><div class="card"><h2>🕘 Order history</h2>${VIP.tl(m)}</div><button class="btn o" onclick="forget()">Not you? Use a different number</button>`}}
+  else{const m=db.pays.filter(p=>p.phone===ph);h=VIP.wallet(c,ph,m)+`<div class="card"><div class="rowb"><h2>🧾 Payments</h2><span class="mute sm">${m.length} receipt${m.length===1?'':'s'}</span></div>${m.length?m.map(VIP.rcpt).join(''):'<p class="mute">No payments yet.</p>'}</div><button class="btn o" onclick="forget()">Not you? Use a different number</button>`}}
  app.innerHTML=`${brand()}<h1>Payments and orders</h1>${h}`}
 const myAcct=()=>{if(!me())go('me');else if(role())go('admin');else go('me')};
 function linkNow(){if(!me()||!dev.vphone)return;db.links[me()]=dev.vphone;save();acctPage()}
 function acctPage(){const e=me();
- if(!e){app.innerHTML=`${brand()}<div class="card" style="text-align:center;margin-top:30px">${logo(72)}<h1 style="margin-top:12px">My account</h1><p class="mute">Sign in with your Gmail to see your profile, lockers and order history. Owners and set admins land in their admin panel.</p><button class="btn" onclick="acct()">Sign in with Gmail</button></div>`;return}
+ if(!e){app.innerHTML=`${brand()}<div class="customer-login"><div class="login-mark">${logo(56)}</div><div class="customer-kicker" style="justify-content:center">Customer account</div><h1>Welcome back</h1><p>Sign in with Google to view your lockers, order history and payment receipts. Any additional verification is handled by Google.</p><button class="btn" onclick="googleSignIn()">Continue with Google</button></div>`;return}
  if(role()){go('admin');return}
  const ph=db.links[e],c=ph&&db.customers[ph],nm=c?c.name:e.split('@')[0],m=ph?db.pays.filter(p=>p.phone===ph):[],mine=db.boxes.map((b,i)=>i).filter(owned);
  const hero=`<div class="card" style="text-align:center;padding:26px 18px;background:linear-gradient(145deg,var(--panel),var(--bg));border:1.5px solid var(--gold);box-shadow:0 0 0 4px var(--glow),var(--sh)"><div style="width:84px;height:84px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;color:#1a1405;background:linear-gradient(135deg,#f3dc9d,var(--gold));box-shadow:0 6px 20px var(--glow)">${esc(nm[0].toUpperCase())}</div><h1 style="margin:0">${esc(nm)}</h1><p class="mute sm" style="margin:4px 0 10px;word-break:break-all">${esc(e)}</p><span class="badge g">${c&&c.visits>1?'Returning customer':'Customer'}</span></div>`;
  let body;
- if(ph){body=`<div class="card"><h2>My details</h2><div class="dl"><div><span>Name</span><b>${esc(nm)}</b></div><div><span>Mobile</span><b>${esc(ph)}</b></div><div><span>Gmail</span><b style="word-break:break-all">${esc(e)}</b></div>${c?`<div><span>Customer since</span><b>${fmt(c.since)}</b></div>`:''}</div></div>`+VIP.note(m)+(c?VIP.mini(c):'')+(mine.length?`<h2 style="margin:18px 0 6px">My lockers now</h2>`+mine.map(mycard).join(''):'')+`<div class="card"><h2>🕘 Order history</h2>${VIP.tl(m)}</div><button class="btn o" onclick="unlinkNum()">Use a different mobile number</button>`}
+ if(ph){body=`<div class="card"><h2>My details</h2><div class="dl"><div><span>Name</span><b>${esc(nm)}</b></div><div><span>Mobile</span><b>${esc(ph)}</b></div><div><span>Gmail</span><b style="word-break:break-all">${esc(e)}</b></div>${c?`<div><span>Customer since</span><b>${fmt(c.since)}</b></div>`:''}</div></div>`+(c?VIP.mini(c):'')+(mine.length?`<h2 style="margin:18px 0 6px">My lockers now</h2>`+mine.map(mycard).join(''):'')+`<details class="card" open><summary>🧾 Payment history</summary><div style="margin-top:12px">${m.length?m.map(VIP.rcpt).join(''):'<p class="mute">No payments yet.</p>'}</div></details><button class="btn o" onclick="unlinkNum()">Use a different mobile number</button>`}
  else{const g=numGate('Enter the mobile number you use at the locker to link it to this Gmail.');
   body=g||`<div class="card"><h2>Link your number</h2><p class="mute sm">Link ${esc(mask(dev.vphone))} to this Gmail to see your orders here.</p><button class="btn" onclick="linkNow()">Link this number</button><button class="btn o" onclick="forget()">Use a different number</button></div>`}
  app.innerHTML=`${brand()}${hero}${body}<button class="btn o" onclick="changeGmail()">Change Gmail</button><button class="btn o" onclick="signOut()">Sign out</button>`}
 function unlinkNum(){delete db.links[me()];save();acctPage()}
 
 /* Accounts and roles */
-const me=()=>dev.email||'';
+const me=()=>authEmail;
 const role=()=>{const e=me();return !e?null:e===OWNER?'main':db.access.some(a=>a.email===e)?'set':null};
 const mySets=()=>[...new Set(db.access.filter(a=>a.email===me()).map(a=>a.set))].sort();
 const setOf=g=>Math.floor(g/N)+1;
@@ -345,23 +446,32 @@ const VK=()=>db.sets.map((s,k)=>k).filter(k=>!hidSet(k));
 const canManage=g=>(role()==='main'&&!hidSet(setOf(g)-1))||(role()==='set'&&mySets().includes(setOf(g)));
 const setRev=k=>db.pays.filter(p=>Math.floor((p.box-1)/N)===k).filter(okp).reduce((a,p)=>a+p.amt,0);
 const seg=(cur,items,fn)=>`<div class="seg">${items.map(([k,t])=>`<button class="${k===cur?'on':''}" onclick="${fn}('${k}')">${t}</button>`).join('')}</div>`;
-let aotp=null,otab='ov',mtab='lk',mset=0,oset=0;
+let otab='ov',mtab='lk',mset=0,oset=0;
 function navSync(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===(page==='box'?'home':page==='me'?'acct':page)))}
-let aemail='';
 const authorized=e=>!db.owner||e===db.owner||db.access.some(a=>a.email===e);
 function acct(){const e=me(),r=role();
- $('sheet').innerHTML=`<div class="ov" onclick="closeSheet()"><div class="sheet" onclick="event.stopPropagation()"><div class="grab"></div>`+(e?`<h2>My account</h2><p><b>${esc(e)}</b></p><p class="mute">${r==='main'?'Owner: you see everything and manage all sets.':r==='set'?'Set admin: you manage '+mySets().map(s=>'Set '+s).join(', ')+'.':'Customer account: you see only your own details, lockers and orders.'}</p>${r?`<button class="btn" onclick="go('admin')">Open admin panel</button>`:''}<button class="btn o" onclick="changeGmail()">Change Gmail</button><button class="btn o" onclick="signOut()">Sign out</button>`
- :aotp?`<h2>Enter the code</h2><div class="rowb log" style="font-size:15px;color:var(--ink)"><b>${esc(aotp.email)}</b><button class="mini" onclick="editGmail()">Edit</button></div><p class="mute sm">We sent a 6-digit code to this Gmail.</p><input class="otp" id="ac" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><div class="err" id="ae"></div><button class="btn" onclick="verifyAuth()">Verify</button><button class="btn o" onclick="sendAuth(aotp.email)">Resend code</button>`
- :`<h2>Sign in with Gmail</h2><p class="mute">Customers see their own profile and orders. Owners and set admins open their admin panel.</p><label>Gmail address</label><input id="ae1" type="email" autocomplete="email" value="${esc(aemail)}"><div class="err" id="ae"></div><button class="btn" onclick="sendAuth()">Send code</button>`)+`<button class="btn o" onclick="closeSheet()">Close</button></div></div>`}
-function sendAuth(x){const e=(x||$('ae1').value).trim().toLowerCase();
- if(!/^\S+@\S+\.\S+$/.test(e)){$('ae').textContent='Enter a valid Gmail address.';return}
- const c=String(Math.floor(100000+Math.random()*900000));aotp={email:e,c,exp:Date.now()+600000,tries:0};aemail=e;acct();toast('Demo email to '+e+': your sign-in code is '+c)}
-function editGmail(){aemail=aotp.email;aotp=null;acct()}
-function changeGmail(){aemail=me();delete dev.email;save();route();acct()}
-function verifyAuth(){const v=$('ac').value.trim();if(!aotp||Date.now()>aotp.exp){aotp=null;acct();return}
- if(v!==aotp.c){if(++aotp.tries>=3){aotp=null;acct();return}$('ae').textContent='Wrong code.';return}
- dev.email=aotp.email;aotp=null;save();toast('Signed in as '+dev.email);role()?go('admin'):go('me')}
-function signOut(){delete dev.email;save();go('')}
+ $('sheet').innerHTML=`<div class="ov" onclick="closeSheet()"><div class="sheet login-sheet" onclick="event.stopPropagation()"><div class="grab"></div>`+(e?`<h2>My account</h2><p><b>${esc(e)}</b></p><p class="mute">${r==='main'?'Owner: you see everything and manage all sets.':r==='set'?'Set admin: you manage '+mySets().map(s=>'Set '+s).join(', ')+'.':'Customer account: you see only your own details, lockers and orders.'}</p>${r?`<button class="btn" onclick="go('admin')">Open admin panel</button>`:''}<button class="btn o" onclick="changeGmail()">Change Google account</button><button class="btn o" onclick="signOut()">Sign out</button>`
+ :`<h2>Sign in with Google</h2><p class="mute">Customers see their own profile and orders. Owners and set admins open their admin panel.</p><button class="btn" onclick="googleSignIn()">Continue with Google</button>`)+`<button class="btn o" onclick="closeSheet()">Close</button></div></div>`}
+async function googleSignIn(){
+ if(!authClient){toast('Google sign-in is unavailable. Reload the page and try again.');return}
+ try{const {error}=await authClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname+location.search}});
+  if(error)throw error}
+ catch(e){toast('Google sign-in failed: '+e.message)}
+}
+async function initAuth(){
+ if(!authClient){route();return}
+ try{const {data,error}=await authClient.auth.getSession();if(error)throw error;
+  authEmail=data.session&&data.session.user?data.session.user.email||'':'';
+  route()}
+ catch(e){authEmail='';route();toast('Could not restore Google sign-in: '+e.message)}
+}
+async function changeGmail(){
+ if(authClient){const {error}=await authClient.auth.signOut();if(error){toast('Could not sign out: '+error.message);return}}
+ authEmail='';save();go('me');acct()}
+async function signOut(){
+ if(authClient){const {error}=await authClient.auth.signOut();if(error){toast('Could not sign out: '+error.message);return}}
+ authEmail='';save();go('')
+}
 
 /* Admin: owner (main admin) or set admin */
 function closeSheet(){sel=null;const s=$('sheet');if(s)s.innerHTML=''}
@@ -373,10 +483,10 @@ function owner(){const S=db.sets,V=VK();if(hidSet(oset)||oset>=S.length)oset=V.l
   `<button class="btn" onclick="addSet()">Add a set of ${N} lockers</button>`;
  else if(otab==='lk')c=`<div class="chips" style="margin:8px 0">${V.map(k=>`<label onclick="oset=${k};admin()" style="cursor:pointer;${k===oset?'border-color:var(--gold)':''}">${esc(setTitle(k))}</label>`).join('')}</div>`+(V.length?lockGrid(oset):'<p class="mute">No lockers of your own right now.</p>');
  else if(otab==='ac')c=accForm()+accList();
- else c=`<div class="card"><h2>Access history</h2>${db.audit.length?db.audit.slice(0,40).map(l=>`<div class="log">${fmt(l.t)} · ${esc(l.m)}</div>`).join(''):'<p class="mute">Nothing yet.</p>'}</div><div class="card"><h2>Locker activity</h2>${db.logs.filter(l=>!hidSet(Math.floor((l.b-1)/N))).slice(0,40).map(l=>`<div class="log">${fmt(l.t)}  ${lab(l.b-1)}: ${esc(l.m)}</div>`).join('')||'<p class="mute">No activity yet.</p>'}</div>`;
- app.innerHTML=`${brand()}<h1>Owner panel</h1><p class="mute sm">Your own sets, lockers and payments. Lockers sold to a shop are private: only that shop's Gmail can see them.</p>${seg(otab,[['ov','Overview'],['lk','Lockers'],['ac','Access'],['hi','History']],'setO')}${c}<button class="btn o" onclick="acct()">Account and sign out</button>`}
+ else c='';
+ app.innerHTML=`${brand()}<h1>Owner panel</h1><p class="mute sm">Your own sets, lockers and payments. Lockers sold to a shop are private: only that shop's Gmail can see them.</p>${seg(otab,[['ov','Overview'],['lk','Lockers'],['ac','Access']],'setO')}${c}<button class="btn o" onclick="acct()">Account and sign out</button>`}
 function setO(k){otab=k;admin()}
-function addSet(){if(role()!=='main')return;if(db.sets.length>=60){toast('Maximum 60 sets.');return}db.sets.push({uses:0});for(let i=0;i<N;i++)db.boxes.push({s:'free',open:false});db.audit.unshift({t:Date.now(),m:'Set '+db.sets.length+' added'});save();admin()}
+function addSet(){if(role()!=='main')return;if(db.sets.length>=60){toast('Maximum 60 sets.');return}db.sets.push({uses:0});for(let i=0;i<N;i++)db.boxes.push({s:'free',open:false});save();admin()}
 function assignSet(k,e,shop){const t=db.sets[k];if(!t||t.co===e)return;const mine=db.sets.filter(x=>x.co===e);t.co=e;if(shop)t.shop=shop;else if(!t.shop){const o=mine.find(x=>x.shop);if(o)t.shop=o.shop}t.no=Math.max(0,...mine.map(x=>x.no||0))+1}
 function accForm(){return `<div class="card"><h2>Give access</h2><p class="mute sm">Type how many sets you sold. Each set has ${N} lockers and its own ${N} QR codes. The buyer sees them as Set 1, Set 2, Set 3 and so on in their own panel.</p><label>Gmail address</label><input id="ge" type="email"><label>Shop or library name (optional)</label><input id="gn2" maxlength="40" placeholder="e.g. Sharma Library"><label>How many sets?</label><input id="gk" inputmode="numeric" maxlength="2" placeholder="e.g. 3"><p class="mute sm" style="margin:4px 0 0">3 sets = ${3*N} lockers and ${3*N} QR codes. The sets are created for you automatically.</p><details style="margin-top:12px"><summary class="mute sm" style="cursor:pointer">Or give access to sets that already exist</summary><label>Internal set numbers (the # shown on the Overview cards)</label><input id="gs" inputmode="numeric" placeholder="e.g. 1 or 1,2"><p class="mute sm" style="margin:4px 0 0">Existing: # 1 to ${db.sets.length}</p></details><div class="err" id="gr"></div><button class="btn" onclick="grant()">Give access</button></div>`}
 function accList(){const by={};db.access.forEach((a,i)=>{(by[a.email]=by[a.email]||[]).push([a,i])});const ems=Object.keys(by);
@@ -390,13 +500,12 @@ function grant(){if(role()!=='main')return;const e=$('ge').value.trim().toLowerC
  if(bad.length){$('gr').textContent='Set # '+bad.join(', ')+' does not exist.';return}
  if(cnt>=1&&db.sets.length+cnt>60){$('gr').textContent='Not enough room: the system holds 60 sets in total.';return}
  let made=0;
- if(cnt>=1){for(let i=0;i<cnt;i++){db.sets.push({uses:0});for(let q=0;q<N;q++)db.boxes.push({s:'free',open:false});const k=db.sets.length-1;assignSet(k,e,shop);db.access.push({email:e,set:k+1});made++}
-  db.audit.unshift({t:Date.now(),m:made+' new set'+(made>1?'s':'')+' ('+made*N+' lockers) given to '+e+(shop?' ('+shop+')':'')})}
- ch.forEach(x=>{if(!db.access.some(a=>a.email===e&&a.set===x)){assignSet(x-1,e,shop);db.access.push({email:e,set:x});db.audit.unshift({t:Date.now(),m:'Access given to '+e+' for '+setTitle(x-1)})}});
+ if(cnt>=1){for(let i=0;i<cnt;i++){db.sets.push({uses:0});for(let q=0;q<N;q++)db.boxes.push({s:'free',open:false});const k=db.sets.length-1;assignSet(k,e,shop);db.access.push({email:e,set:k+1});made++}}
+ ch.forEach(x=>{if(!db.access.some(a=>a.email===e&&a.set===x)){assignSet(x-1,e,shop);db.access.push({email:e,set:x})}});
  save();admin();toast(made?made+' set'+(made>1?'s':'')+' ('+made*N+' lockers) given to '+e:'Access given to '+e)}
 function clearSet(set){if(!db.access.some(x=>x.set===set)){const t=db.sets[set-1];if(t){delete t.co;delete t.shop;delete t.no}}}
-function revoke(k){if(role()!=='main')return;const a=db.access[k];if(!a)return;db.access.splice(k,1);db.audit.unshift({t:Date.now(),m:'Access removed from '+a.email+' for '+setTitle(a.set-1)});clearSet(a.set);save();admin()}
-function revokeAll(enc){if(role()!=='main')return;const e=decodeURIComponent(enc);if(!confirm('Take back all sets from this shop?'))return;const sets=db.access.filter(a=>a.email===e).map(a=>a.set);db.access=db.access.filter(a=>a.email!==e);sets.forEach(clearSet);db.audit.unshift({t:Date.now(),m:'All access removed from '+e});save();admin();toast('Sets taken back.')}
+function revoke(k){if(role()!=='main')return;const a=db.access[k];if(!a)return;db.access.splice(k,1);clearSet(a.set);save();admin()}
+function revokeAll(enc){if(role()!=='main')return;const e=decodeURIComponent(enc);if(!confirm('Take back all sets from this shop?'))return;const sets=db.access.filter(a=>a.email===e).map(a=>a.set);db.access=db.access.filter(a=>a.email!==e);sets.forEach(clearSet);save();admin();toast('Sets taken back.')}
 function lockGrid(k){const lo=db.boxes.slice(k*N,k*N+capOf(k)),f=lo.filter(b=>b.s==='free').length;return `<div class="stats"><div class="stat a"><b>${f}</b>Available</div><div class="stat f"><b>${lo.length-f}</b>Occupied</div><div class="stat g"><b>₹${setRev(k)}</b>Revenue</div></div><p class="mute sm">Tap a locker to see its QR code or details.</p><div class="grid">${lo.map((b,j)=>`<button class="tile ${b.s==='full'?'full':''}" onclick="openSheet(${k*N+j})" aria-label="Locker ${dno(k*N+j)}">${dno(k*N+j)}<small>${b.out?'Paying':b.s==='full'?'Occupied':'Free'}</small></button>`).join('')}</div>`}
 function payList(k){return VIP.pays(k)}
 function manager(){const my=mySets();if(!my.includes(mset+1))mset=my[0]-1;const k=mset,multi=my.length>1;
@@ -410,9 +519,9 @@ function manager(){const my=mySets();if(!my.includes(mset+1))mset=my[0]-1;const 
    `<button class="btn o" onclick="xPostersMulti([${my.map(x=>x-1)}])">Print all ${capSum(my.map(x=>x-1))} QR codes</button>`}
  else if(mtab==='lk')c=lockGrid(k);
  else if(mtab==='py')c=payList(k);
- else c=`<div class="card"><h2>Activity</h2>${db.logs.filter(l=>Math.floor((l.b-1)/N)===k).slice(0,30).map(l=>`<div class="log">${fmt(l.t)} · Locker ${dno(l.b-1)}: ${esc(l.m)}</div>`).join('')||'<p class="mute">No activity yet.</p>'}</div>`;
+ else c='';
  const chips=multi&&mtab!=='ov'?`<div class="chips" style="margin:8px 0">${my.map(s=>`<label onclick="mset=${s-1};admin()" style="cursor:pointer;${s-1===k?'border-color:var(--gold)':''}">${esc(setTitle(s-1))}</label>`).join('')}</div>`:(!multi?`<p><span class="badge g">${esc(setTitle(my[0]-1))}</span></p>`:'');
- const tabs=multi?[['ov','Overview'],['lk','Lockers'],['py','Payments'],['ac','Activity']]:[['lk','Lockers'],['py','Payments'],['ac','Activity']];
+ const tabs=multi?[['ov','Overview'],['lk','Lockers'],['py','Payments']]:[['lk','Lockers'],['py','Payments']];
  app.innerHTML=`${brand()}<h1>${shop?esc(shop):'My lockers'}</h1><p class="mute sm">You manage ${capSum(my.map(x=>x-1))} locker${capSum(my.map(x=>x-1))===1?'':'s'}</p>${chips}${seg(mtab,tabs,'setM')}${c}<button class="btn o" onclick="acct()">Account and sign out</button>`}
 function setM(t){mtab=t;admin()}
 function openSheet(i){if(!canManage(i))return;sel=i;renderSheet()}
@@ -425,11 +534,11 @@ function renderSheet(){const i=sel;if(!canManage(i)){closeSheet();return}const b
  $('sheet').innerHTML=`<div class="ov" onclick="closeSheet()"><div class="sheet" onclick="event.stopPropagation()"><div class="grab"></div><div class="rowb"><h2>${lab(i)}</h2><span class="badge ${full?'f':''}">${b.out?'Paying':full?'Occupied':'Available'}</span></div>${body}${acts}</div></div>`;
  if(!full&&window.QRCode)new QRCode($('qrbig'),{text:link,width:210,height:210})}
 function adm(i,a){sync();if(!canManage(i))return;const b=db.boxes[i];
- if(a==='open'){b.open=true;log(i,'Admin opened the door');toast(lab(i)+' opened.')}
- else{log(i,'Admin reset the locker');db.boxes[i]={s:'free',open:false}}
+ if(a==='open'){b.open=true;toast(lab(i)+' opened.')}
+ else{db.boxes[i]={s:'free',open:false}}
  save();admin();renderSheet()}
 
-/* ===== Lock Neyo v6: time-based fare, owner reports, cash confirm, out-of-service, complaints, QR posters ===== */
+/* ===== Lock Neyo v6: time-based fare, owner reports, out-of-service, complaints, QR posters ===== */
 const X={
  R:()=>db.rate,
  bl:g=>!!(db.oos[g]||db.clean[g]),
@@ -444,16 +553,15 @@ const X={
 };
 const sumAmt=l=>l.reduce((a,p)=>a+p.amt,0);
 
-/* ---- Customer: running timer, cash hold, long-open warning ---- */
+/* ---- Customer: running timer and long-open warning ---- */
 const _actions=actions;
 actions=function(i){const b=db.boxes[i];
- if(b.hold)return `<div class="state"><div style="font-size:34px">⏳</div><div><b>Waiting for cash confirmation</b><br><span class="mute sm">Pay ₹${b.paid} to the shopkeeper. Your locker unlocks as soon as they confirm.</span></div></div>`;
  const since=b.oa||b.since,warn=b.open&&Date.now()-since>3*36e5?`<div class="err" style="border:1.5px solid var(--full);border-radius:14px;padding:10px 12px;margin:10px 0">⚠ This locker has been open for ${dur(since)}. Please lock it or release it.</div>`:'';
  return `<div class="state"><div><span class="mute sm">Time used</span><br><b style="font-size:26px" data-tm="${b.since}">${X.hm(Date.now()-b.since)}</b></div><div style="margin-left:auto;text-align:right"><span class="mute sm">Fare so far</span><br><b style="font-size:26px;color:var(--gold)" data-fare="${b.since}">₹${X.fare(b)}</b></div></div>`+warn+_actions(i)};
 const _setOpen=setOpen;
-setOpen=function(i,o){sync();if(db.boxes[i].hold)return;_setOpen(i,o);if(owned(i)){db.boxes[i].oa=o?Date.now():0;save()}};
+setOpen=function(i,o){sync();_setOpen(i,o);if(owned(i)){db.boxes[i].oa=o?Date.now():0;save()}};
 setInterval(()=>{document.querySelectorAll('[data-tm]').forEach(e=>{e.textContent=X.hm(Date.now()-+e.dataset.tm)});document.querySelectorAll('[data-fare]').forEach(e=>{const b=db.boxes.find(x=>x.since===+e.dataset.fare);if(b)e.textContent='₹'+X.fare(b)})},1000);
-let xh='';setInterval(()=>{sync();const s=db.boxes.map((b,i)=>owned(i)&&b.hold?'1':'0').join('');if(xh&&s!==xh&&!flow.step&&!$('sheet').innerHTML&&(page==='box'||page==='home'))route();xh=s},2000);
+let xh='';setInterval(()=>{sync();const s=db.boxes.map((b,i)=>owned(i)&&b.s==='full'?'1':'0').join('');if(xh&&s!==xh&&!flow.step&&!$('sheet').innerHTML&&(page==='box'||page==='home'))route();xh=s},2000);
 
 const _box=box;
 box=function(i){_box(i);const b=db.boxes[i];
@@ -464,24 +572,24 @@ home=function(){_home();const m=db.boxes.map((b,i)=>i).filter(owned);if(m.length
 const _claim=claim;
 claim=function(i){sync();if(X.bl(i)){box(i);toast('This locker is not available.');return}_claim(i)};
 
-/* ---- Pay: cash now waits for the shopkeeper ---- */
-function payNow(i,m){sync();if(db.boxes[i].s!=='free'||X.bl(i)){flow={};box(i);toast('This locker is not available.');return}
+/* ---- Online payment ---- */
+function payNow(i){sync();if(db.boxes[i].s!=='free'||X.bl(i)){flow={};box(i);toast('This locker is not available.');return}
  const name=flow.name,phone=flow.phone;if(!name||!phone){flow={};box(i);return}
- document.querySelectorAll('.two .btn').forEach(x=>x.disabled=true);
+ document.querySelectorAll('.btn').forEach(x=>x.disabled=true);
  setTimeout(()=>{sync();const b=db.boxes[i];if(b.s!=='free'||X.bl(i)){flow={};box(i);toast('This locker is not available.');return}
-  const cash=m==='Cash',id='P'+Date.now().toString(36).toUpperCase();
-  const c=db.customers[phone]||(db.customers[phone]={name,visits:0,paid:0,since:Date.now()});c.name=name;c.visits++;if(!cash)c.paid+=FEE;dev.phone=phone;dev.vphone=phone;if(me())db.links[me()]=phone;
-  db.pays.unshift({id,t:Date.now(),box:i+1,name,phone,amt:FEE,method:m,st:cash?'pending':'ok'});dev.p.push(id);
-  const t=tok();Object.assign(b,{s:'full',open:!cash,hold:cash,out:false,name,phone,tok:t,since:Date.now(),paid:FEE,pid:id,oa:cash?0:Date.now()});dev[i]=t;
-  db.sets[setOf(i)-1].uses++;log(i,cash?'Cash ₹'+FEE+' pending, waiting for the shopkeeper':'₹'+FEE+' paid ('+m+') by '+name+'. Locker unlocked');flow={};save();
-  server('/api/pay',{locker:i+1,phone,amount:FEE,method:m,receipt:id});if(!cash)server('/api/locker/'+(i+1)+'/unlock',{});
-  box(i);toast(cash?'Pay the shopkeeper in cash. Your locker unlocks once they confirm.':'Payment received. Your locker is unlocked.')},m==='Online'?1200:400)}
+  const id='P'+Date.now().toString(36).toUpperCase();
+  const c=db.customers[phone]||(db.customers[phone]={name,visits:0,paid:0,since:Date.now()});c.name=name;c.visits++;c.paid+=FEE;dev.phone=phone;dev.vphone=phone;if(me())db.links[me()]=phone;
+  db.pays.unshift({id,t:Date.now(),box:i+1,name,phone,amt:FEE,method:'Online',st:'ok'});dev.p.push(id);
+  const t=tok();Object.assign(b,{s:'full',open:true,out:false,name,phone,tok:t,since:Date.now(),paid:FEE,pid:id,oa:Date.now()});dev[i]=t;
+  db.sets[setOf(i)-1].uses++;flow={};save();
+  server('/api/pay',{locker:i+1,phone,amount:FEE,method:'Online',receipt:id});server('/api/locker/'+(i+1)+'/unlock',{});
+  box(i);toast('Payment received. Your locker is unlocked.')},1200)}
 
 /* ---- Release: pay the extra time ---- */
 function releaseAsk(i){if(!owned(i))return;const b=db.boxes[i],tot=X.fare(b),due=Math.max(0,tot-(b.paid||0));
- $('sheet').innerHTML=`<div class="ov" onclick="closeSheet()"><div class="sheet" onclick="event.stopPropagation()"><div class="grab"></div><h2>Release ${lab(i)}?</h2><p class="mute">Make sure you have taken all your items. After releasing you can no longer open this locker.</p><div class="dl"><div><span>Time used</span><b>${dur(b.since)}</b></div><div><span>Total fare</span><b>₹${tot}</b></div><div><span>Already paid</span><b>₹${b.paid||0}</b></div><div><span>To pay now</span><b>₹${due}</b></div></div>`+(due>0?`<div class="two"><button class="btn" onclick="xSettle(${i},'Cash')">Pay cash ₹${due}</button><button class="btn g" onclick="xSettle(${i},'Online')">Pay online ₹${due}</button></div>`:`<button class="btn r" onclick="release(${i})">Yes, release</button>`)+`<button class="btn o" onclick="closeSheet()">Cancel</button></div></div>`}
-function xSettle(i,m){sync();if(!owned(i))return;const b=db.boxes[i],due=Math.max(0,X.fare(b)-(b.paid||0)),id='P'+Date.now().toString(36).toUpperCase(),cash=m==='Cash';
- if(due>0){db.pays.unshift({id,t:Date.now(),box:i+1,name:b.name,phone:b.phone,amt:due,method:m,kind:'Extra time',st:cash?'pending':'ok'});const c=db.customers[b.phone];if(c&&!cash)c.paid+=due;server('/api/pay',{locker:i+1,phone:b.phone,amount:due,method:m,receipt:id})}
+ $('sheet').innerHTML=`<div class="ov" onclick="closeSheet()"><div class="sheet" onclick="event.stopPropagation()"><div class="grab"></div><h2>Release ${lab(i)}?</h2><p class="mute">Make sure you have taken all your items. After releasing you can no longer open this locker.</p><div class="dl"><div><span>Time used</span><b>${dur(b.since)}</b></div><div><span>Total fare</span><b>₹${tot}</b></div><div><span>Already paid</span><b>₹${b.paid||0}</b></div><div><span>To pay now</span><b>₹${due}</b></div></div>`+(due>0?`<button class="btn g" onclick="xSettle(${i})">Pay online ₹${due}</button>`:`<button class="btn r" onclick="release(${i})">Yes, release</button>`)+`<button class="btn o" onclick="closeSheet()">Cancel</button></div></div>`}
+function xSettle(i){sync();if(!owned(i))return;const b=db.boxes[i],due=Math.max(0,X.fare(b)-(b.paid||0)),id='P'+Date.now().toString(36).toUpperCase();
+ if(due>0){db.pays.unshift({id,t:Date.now(),box:i+1,name:b.name,phone:b.phone,amt:due,method:'Online',kind:'Extra time',st:'ok'});const c=db.customers[b.phone];if(c)c.paid+=due;server('/api/pay',{locker:i+1,phone:b.phone,amount:due,method:'Online',receipt:id})}
  save();release(i)}
 
 /* ---- Help / complaints ---- */
@@ -490,27 +598,21 @@ function xSendHelp(i){sync();db.comps.unshift({id:'C'+Date.now().toString(36).to
 function xRes(id){sync();const c=db.comps.find(x=>x.id===id);if(!c||!canManage(c.box-1))return;c.st='done';save();admin()}
 
 /* ---- Admin cards ---- */
-X.pendCard=k=>{const l=db.pays.filter(p=>p.st==='pending'&&!hidSet(X.si(p))&&(k===null||X.si(p)===k));
- return `<div class="card"><h2>Cash to confirm</h2>`+(l.length?l.map(p=>`<div class="log" style="font-size:15px;color:var(--ink)"><b>₹${p.amt}</b> · ${esc(p.kind||'Start')} · ${lab(p.box-1)}<br><span class="mute sm">${esc(p.name)} · ${esc(p.phone)} · ${fmt(p.t)}</span><p style="margin:6px 0 0"><b>Cash received? / रकम मिल गई?</b></p><div class="two"><button class="btn g" onclick="xCash('${p.id}',1)">Yes, received</button><button class="btn r" onclick="xCash('${p.id}',0)">Not received</button></div></div>`).join(''):'<p class="mute">Nothing waiting.</p>')+'</div>'};
-function xCash(id,y){sync();const p=db.pays.find(x=>x.id===id);if(!p||p.st!=='pending'||!canManage(p.box-1))return;const g=p.box-1,b=db.boxes[g],c=db.customers[p.phone];
- if(y){p.st='ok';if(c)c.paid+=p.amt;if(b.pid===id&&b.hold){b.hold=false;b.open=true;b.oa=Date.now();server('/api/locker/'+(g+1)+'/unlock',{})}log(g,'Cash ₹'+p.amt+' confirmed by '+me())}
- else{p.st='rejected';if(b.pid===id&&b.hold){if(c)c.visits=Math.max(0,c.visits-1);db.boxes[g]={s:'free',open:false}}log(g,'Cash ₹'+p.amt+' NOT received'+(p.kind?' (extra time unpaid)':'. Locker released'))}
- save();admin();toast(y?'Cash confirmed.':'Marked as not received.')}
 X.dayCard=k=>{const n=Date.now(),d=X.dk(n),mo=new Date(n).getMonth(),yr=new Date(n).getFullYear(),all=db.pays.filter(p=>!hidSet(X.si(p))&&X.ok(p)&&(k===null||X.si(p)===k)),t=all.filter(p=>X.dk(p.t)===d),m=all.filter(p=>{const q=new Date(p.t);return q.getMonth()===mo&&q.getFullYear()===yr});
- return `<div class="card"><h2>Today</h2><div class="dl"><div><span>Lockers taken</span><b>${t.filter(p=>!p.kind).length}</b></div><div><span>Money today</span><b>₹${sumAmt(t)}</b></div><div><span>Cash</span><b>₹${sumAmt(t.filter(p=>p.method==='Cash'))}</b></div><div><span>Online</span><b>₹${sumAmt(t.filter(p=>p.method!=='Cash'))}</b></div><div><span>This month</span><b>₹${sumAmt(m)}</b></div></div></div>`};
+ return `<div class="card"><h2>Today</h2><div class="dl"><div><span>Lockers taken</span><b>${t.filter(p=>!p.kind).length}</b></div><div><span>Online today</span><b>₹${sumAmt(t)}</b></div><div><span>This month</span><b>₹${sumAmt(m)}</b></div></div></div>`};
 X.chart=()=>{const days=[...Array(7)].map((_,j)=>{const t=Date.now()-(6-j)*864e5;return[new Date(t).toLocaleDateString('en-IN',{weekday:'short'}),sumAmt(db.pays.filter(p=>!hidSet(X.si(p))&&X.ok(p)&&X.dk(p.t)===X.dk(t)))]}),mx=Math.max(1,...days.map(d=>d[1])),cnt={};
  db.pays.filter(p=>!hidSet(X.si(p))&&X.ok(p)&&!p.kind).forEach(p=>cnt[p.box]=(cnt[p.box]||0)+1);const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,3);
  return `<div class="card"><h2>Last 7 days</h2><div class="bars">${days.map(d=>`<div><span>₹${d[1]}</span><i style="height:${Math.round(d[1]/mx*80)}px"></i><span>${d[0]}</span></div>`).join('')}</div><p class="mute sm" style="margin:12px 0 0">Busiest lockers: ${top.length?top.map(t=>lab(+t[0]-1)+' ('+t[1]+')').join(', '):'none yet'}</p></div>`};
 X.compCard=k=>{const l=db.comps.filter(c=>!hidSet(Math.floor((c.box-1)/N))&&(k===null||Math.floor((c.box-1)/N)===k)).slice(0,30);
  return `<div class="card"><h2>Complaints (${l.filter(c=>c.st==='open').length} open)</h2>`+(l.length?l.map(c=>`<div class="log" style="font-size:15px;color:var(--ink)"><b>${esc(c.type)}</b> · ${lab(c.box-1)}<br><span class="mute sm">${esc(c.text||'')}${c.text?' · ':''}${esc(c.name)} · ${esc(c.phone)} · ${fmt(c.t)}</span><br>${c.st==='open'?`<button class="sm2" onclick="xRes('${c.id}')">Mark solved</button>`:'<span class="badge">Solved</span>'}</div>`).join(''):'<p class="mute">No complaints.</p>')+'</div>'};
 X.rateCard=()=>{const r=db.rate;return `<div class="card"><h2>Rates</h2><p class="mute sm">Change the price here. No code needed.</p><div class="two"><div style="flex:1"><label>First price ₹</label><input id="xrb" inputmode="numeric" value="${r.base}"></div><div style="flex:1"><label>Hours included</label><input id="xrh" inputmode="numeric" value="${r.hrs}"></div><div style="flex:1"><label>Then ₹/hour</label><input id="xrr" inputmode="numeric" value="${r.hr}"></div></div><button class="btn" onclick="xSaveRate()">Save rates</button></div>`};
-function xSaveRate(){if(role()!=='main')return;const b=+$('xrb').value,h=+$('xrh').value,r=+$('xrr').value;if(!(b>=1&&b<=5000&&h>=1&&h<=48&&r>=0&&r<=5000)){toast('Enter valid numbers.');return}db.rate={base:b,hrs:h,hr:r};FEE=b;db.audit.unshift({t:Date.now(),m:'Rates changed: ₹'+b+' for '+h+'h, then ₹'+r+'/h'});save();admin();toast('Rates saved.')}
+function xSaveRate(){if(role()!=='main')return;const b=+$('xrb').value,h=+$('xrh').value,r=+$('xrr').value;if(!(b>=1&&b<=5000&&h>=1&&h<=48&&r>=0&&r<=5000)){toast('Enter valid numbers.');return}db.rate={base:b,hrs:h,hr:r};FEE=b;save();admin();toast('Rates saved.')}
 X.toolCard=()=>`<div class="card"><h2>Reports and posters</h2><button class="btn" onclick="xCsv()">Download payments (CSV)</button>${VK().map(k=>`<button class="btn o" onclick="xPosters(${k})">Print QR posters: ${esc(setTitle(k))}</button>`).join('')}</div>`;
 function xCsv(){const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"',rows=[['Date','Receipt','Set','Locker','Name','Phone','Amount','Method','Type','Status']].concat(db.pays.filter(p=>!hidSet(X.si(p))).map(p=>[new Date(p.t).toLocaleString('en-IN'),p.id,X.si(p)+1,dno(p.box-1),p.name,p.phone,p.amt,p.method||'',p.kind||'Start',p.st||'ok'])),b=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='lock-neyo-payments.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 const _owner=owner;
-owner=function(){_owner();if(otab==='ov')X.inject(X.dayCard(null)+X.chart()+X.pendCard(null)+X.compCard(null)+X.rateCard()+X.toolCard())};
+owner=function(){_owner();if(otab==='ov')X.inject(X.dayCard(null)+X.chart()+X.compCard(null)+X.rateCard()+X.toolCard())};
 const _manager=manager;
-manager=function(){_manager();if(mtab!=='lk')return;const my=mySets(),k=my.includes(mset+1)?mset:my[0]-1;X.inject(X.dayCard(k)+X.pendCard(k)+X.compCard(k)+`<div class="card"><h2>QR posters</h2><button class="btn" onclick="xPosters(${k})">Print QR posters: ${esc(setTitle(k))}</button>${my.length>1?`<button class="btn o" onclick="xPostersMulti([${my.map(x=>x-1)}])">Print all ${capSum(my.map(x=>x-1))} QR codes</button>`:''}</div>`)};
+manager=function(){_manager();if(mtab!=='lk')return;const my=mySets(),k=my.includes(mset+1)?mset:my[0]-1;X.inject(X.dayCard(k)+X.compCard(k)+`<div class="card"><h2>QR posters</h2><button class="btn" onclick="xPosters(${k})">Print QR posters: ${esc(setTitle(k))}</button>${my.length>1?`<button class="btn o" onclick="xPostersMulti([${my.map(x=>x-1)}])">Print all ${capSum(my.map(x=>x-1))} QR codes</button>`:''}</div>`)};
 const _lockGrid=lockGrid;
 lockGrid=function(k){let n=[],c=[];for(let j=0;j<capOf(k);j++){if(db.oos[k*N+j])n.push(dno(k*N+j));if(db.clean[k*N+j])c.push(dno(k*N+j))}
  return _lockGrid(k)+(n.length?`<p class="err sm">🚫 Out of service: ${n.join(', ')}</p>`:'')+(c.length?`<p class="mute sm">🧹 Being cleaned: ${c.join(', ')}</p>`:'')};
@@ -519,10 +621,10 @@ lockGrid=function(k){let n=[],c=[];for(let j=0;j<capOf(k);j++){if(db.oos[k*N+j])
 const _renderSheet=renderSheet;
 renderSheet=function(){_renderSheet();const i=sel;if(i===null||!canManage(i))return;const sh=document.querySelector('#sheet .sheet');if(!sh)return;
  sh.insertAdjacentHTML('beforeend',`<div class="two acts">`+(db.boxes[i].s==='free'?`<button class="btn o" onclick="xFlag(${i},'oos')">${db.oos[i]?'Back in service':'Out of service'}</button><button class="btn o" onclick="xFlag(${i},'clean')">${db.clean[i]?'Cleaning done':'Start cleaning'}</button>`:'')+`<button class="btn o" onclick="xPoster(${i})">QR poster</button></div>`)};
-function xFlag(i,f){sync();if(!canManage(i)||db.boxes[i].s!=='free')return;const o=f==='oos'?db.oos:db.clean;o[i]=!o[i];log(i,f==='oos'?(o[i]?'Marked OUT OF SERVICE':'Back in service'):(o[i]?'Cleaning started':'Cleaning done'));save();admin();renderSheet()}
+function xFlag(i,f){sync();if(!canManage(i)||db.boxes[i].s!=='free')return;const o=f==='oos'?db.oos:db.clean;o[i]=!o[i];save();admin();renderSheet()}
 function adm(i,a){sync();if(!canManage(i))return;const b=db.boxes[i],r=(prompt('Reason (required):')||'').trim();if(r.length<3){toast('Please type a reason first.');return}
- if(a==='open'){b.open=true;b.oa=Date.now();log(i,'Admin opened the door. Reason: '+r);toast(lab(i)+' opened.')}
- else{log(i,'Admin reset the locker. Reason: '+r);db.boxes[i]={s:'free',open:false}}
+ if(a==='open'){b.open=true;b.oa=Date.now();toast(lab(i)+' opened.')}
+ else{db.boxes[i]={s:'free',open:false}}
  save();admin();renderSheet()}
 function xPoster(i){sel=null;$('sheet').innerHTML=`<div class="ov" onclick="closeSheet()"><div class="sheet" onclick="event.stopPropagation()"><div class="grab"></div><div class="qrbox"><div id="qrp"></div><b class="pn">${lab(i)}</b><div>Scan to open</div></div><div class="two acts"><button class="btn" onclick="print()">Print poster</button><button class="btn o" onclick="closeSheet()">Close</button></div></div></div>`;new QRCode($('qrp'),{text:X.link(i),width:240,height:240})}
 function xPosters(k){sel=null;$('sheet').innerHTML=`<div class="ov"><div class="sheet"><div class="grab"></div><div class="two acts"><button class="btn" onclick="print()">Print all ${N}</button><button class="btn o" onclick="closeSheet()">Close</button></div>`+Array.from({length:N},(_,j)=>`<div class="qrbox pg"><div id="pq${j}"></div><b class="pn">${esc(setTitle(k))} · Locker ${j+1}</b></div>`).join('')+`</div></div>`;for(let j=0;j<N;j++)new QRCode($('pq'+j),{text:X.link(k*N+j),width:200,height:200})}
@@ -538,13 +640,13 @@ function numGate(why){
  return `<div class="card"><h2>Your mobile number</h2><p class="mute sm">Enter the number you use at the locker. No login and no code needed.</p><label>Mobile number</label><input id="lp" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number"><div class="err" id="er"></div><button class="btn" onclick="xNum()">Verify</button></div>`}
 function xNum(){const v=$('lp').value.trim();if(!/^[6-9]\d{9}$/.test(v)){$('er').textContent='Enter a valid 10-digit mobile number.';return}dev.vphone=v;if(me())db.links[me()]=v;save();rr()}
 const _startScan=startScan;
-startScan=function(){setTimeout(()=>{const v=$('cam'),c=$('cst');if(v&&c&&((!stream&&c.textContent.startsWith('Starting'))||(stream&&!(v.videoWidth>0))))c.textContent='Camera is blank. Open this link in Chrome or Safari (not inside WhatsApp), or enter the locker number below.'},3500);return _startScan()};
+startScan=function(){setTimeout(()=>{const v=$('cam'),c=$('cst');if(v&&c&&((!stream&&c.textContent.startsWith('Starting'))||(stream&&!(v.videoWidth>0))))c.textContent='Camera is blank. Open this link in Chrome or Safari (not inside WhatsApp), and allow camera access.'},3500);return _startScan()};
 const _navSync=navSync;
 navSync=function(){_navSync();const b=$('navAdmin');if(b)b.style.display=role()?'':'none'};
 
 /* ---- Scanned locker page updates by itself when someone else takes or releases it ---- */
 let curBox=-1,boxSig='';
-let bSig=i=>{const b=db.boxes[i]||{};return [b.s,b.tok,b.open,b.hold,b.out].join('|')};
+let bSig=i=>{const b=db.boxes[i]||{};return [b.s,b.tok,b.open,b.out].join('|')};
 const _boxPrev=box;
 box=function(i){curBox=i;boxSig=bSig(i);return _boxPrev(i)};
 function boxLive(){if(page==='box'&&curBox>=0&&!flow.step&&bSig(curBox)!==boxSig)box(curBox)}
@@ -566,7 +668,7 @@ const HW={
   db.cmds.unshift(c);db.cmds=db.cmds.slice(0,80);save();return c},
  age:()=>{if(!HW_ON)return;                                        /* expire commands nobody picked up */
   let ch=false;db.cmds.forEach(c=>{if((c.st==='queued'||c.st==='sent')&&Date.now()-c.t>HW.TTL){c.st='failed';c.err=c.st==='sent'?'Lock did not confirm':'Lock controller offline';c.err=HW.known(c.box-1)&&HW.online(c.box-1)?'Lock did not confirm':'Lock controller offline';ch=true;
-   const g=c.box-1;log(g,'Open command FAILED: '+c.err);
+   const g=c.box-1;
    if(db.boxes[g]&&db.boxes[g].s==='full'&&c.why!=='test'){db.comps.unshift({id:'C'+Date.now().toString(36).toUpperCase()+g,t:Date.now(),box:c.box,name:db.boxes[g].name||'',phone:db.boxes[g].phone||'',type:'Locker did not open',text:'Automatic: '+c.err,st:'open'})}}});
   if(ch)save()},
  state:g=>{const c=HW.last(g);if(!c||Date.now()-c.t>60000)return null;return c.st}
@@ -576,13 +678,11 @@ const _setOpen2=setOpen;
 setOpen=function(i,o){const was=db.boxes[i]&&db.boxes[i].open;_setOpen2(i,o);if(o&&!was&&owned(i))HW.send(i,'customer')};
 const _adm=adm;
 adm=function(i,a){if(a==='open'&&canManage(i)){sync();HW.send(i,'admin')}_adm(i,a)};
-/* paid or cash confirmed: unlock command */
+/* Paid locker: send the unlock command */
 const _payNow=payNow;
-payNow=function(i,m){_payNow(i,m);if(m!=='Cash')setTimeout(()=>{const b=db.boxes[i];if(b&&b.s==='full'&&b.open&&b.pid&&!db.cmds.some(c=>c.box===i+1&&c.why===b.pid)){const c=HW.send(i,b.pid)}},1500)};
-const _xCash=xCash;
-xCash=function(id,y){const p=db.pays.find(x=>x.id===id),g=p?p.box-1:-1,b=db.boxes[g],will=y&&p&&p.st==='pending'&&b&&b.pid===id&&b.hold;_xCash(id,y);if(will)HW.send(g,id)};
+payNow=function(i){_payNow(i);setTimeout(()=>{const b=db.boxes[i];if(b&&b.s==='full'&&b.open&&b.pid&&!db.cmds.some(c=>c.box===i+1&&c.why===b.pid))HW.send(i,b.pid)},1500)};
 /* owner/set admin: test the lock without any payment */
-function hwTest(g){if(!canManage(g))return;HW.send(g,'test');log(g,'Test open sent by '+me());save();toast('Test command sent to '+lab(g)+'.');admin();if(sel!==null)renderSheet()}
+function hwTest(g){if(!canManage(g))return;HW.send(g,'test');save();toast('Test command sent to '+lab(g)+'.');admin();if(sel!==null)renderSheet()}
 function hwRetry(g){if(!canManage(g)&&!owned(g))return;HW.send(g,'retry');toast('Trying again…');route()}
 /* simulate the hardware from the app so you can try everything before the ESP32 arrives */
 function hwSim(set,mode){if(role()!=='main')return;sync();
@@ -600,7 +700,7 @@ setTimeout(()=>{if(!HW_ON&&(db.cmds.length||db.comps.some(c=>(c.text||'').starts
 
 /* ---- Customer side: what is the lock doing right now ---- */
 const _actions2=actions;
-actions=function(i){const b=db.boxes[i],h=_actions2(i);if(!HW_ON||!owned(i)||b.hold)return h;
+actions=function(i){const b=db.boxes[i],h=_actions2(i);if(!HW_ON||!owned(i))return h;
  const st=HW.state(i),c=HW.last(i);let bar='';
  if(!HW.known(i)&&!db.sim){bar=''}
  else if(!HW.online(i)){bar=`<div class="lv off"><i></i>Lock controller is offline. Opening may not work right now.</div>`}
@@ -618,30 +718,26 @@ lockGrid=function(k){let h=_lockGrid2(k);const hwOff=!HW_ON;
  const lo=db.boxes.slice(k*N,k*N+capOf(k));
  const tiles=lo.map((b,j)=>{const g=k*N+j,pend=HW.pending(g),dr=HW.door(g),oos=db.oos[g],cl=db.clean[g];
   const cls=oos?'oos':cl?'cln':b.out?'pay':b.s==='full'?'full':'';
-  const txt=oos?'Off':cl?'Clean':b.out?'Paying':b.hold?'Cash?':b.s==='full'?'Used':'Free';
+  const txt=oos?'Off':cl?'Clean':b.out?'Paying':b.s==='full'?'Used':'Free';
   return `<button class="tile ${cls}" onclick="openSheet(${g})" aria-label="Locker ${dno(g)}">${pend?'<span class="cmd">⚡</span>':''}${dr&&dr.open?'<span class="dr" title="Door open"></span>':''}${dno(g)}<small>${txt}</small></button>`}).join('');
  h=h.replace(/<div class="grid">[\s\S]*?<\/div>(?=(<p class="err sm">|<p class="mute sm">|$))/,`<div class="grid">${tiles}</div>`);
  const d=db.dev[k+1]||{},on=HW.online(k*N);
  const head=`<div class="lv ${on?'':(HW.known(k*N)?'off':'wait')}"><i></i>${on?'Lock controller online'+(d.sim?' (simulator)':'')+' · '+Math.max(0,Math.round((Date.now()-d.seen)/1000))+'s ago':HW.known(k*N)?'Lock controller OFFLINE · last seen '+fmt(d.seen):'No lock controller connected yet'}</div>`;
  return (hwOff?'':head)+h+`<p class="mute sm" style="margin:10px 0 0"><span class="pill g">Free</span><span class="pill r">In use</span><span class="pill y">Paying</span>${hwOff?'':'<span class="pill b">⚡ Command sent</span>'}</p>`};
 
-/* ---- Admin side: locker sheet shows lock + door + last commands ---- */
+/* ---- Admin side: locker sheet shows live lock and door state ---- */
 const _renderSheet2=renderSheet;
 renderSheet=function(){_renderSheet2();const i=sel;if(!HW_ON||i===null||!canManage(i))return;const sh=document.querySelector('#sheet .sheet');if(!sh||sh.querySelector('.hwbox'))return;
- const dr=HW.door(i),c=HW.last(i),on=HW.online(i);
- const rows=db.cmds.filter(x=>x.box===i+1).slice(0,4).map(x=>`<div class="ev ${x.st==='done'?'ok':x.st==='failed'?'er':'wt'}"><time>${new Date(x.t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</time><div><b>${x.st==='done'?'Opened':x.st==='failed'?'Failed':'Sending'}</b> · ${esc(x.why==='test'?'Test':x.why==='admin'?'Admin':x.why==='retry'?'Retry':'Customer')}${x.err?' · '+esc(x.err):''}</div></div>`).join('');
- const hw=`<div class="card mon hwbox" style="margin-top:12px"><h2 style="font-size:17px">Lock and door</h2><p style="margin:4px 0"><span class="pill ${on?'g':'r'}">${on?'Controller online':HW.known(i)?'Controller offline':'No controller'}</span><span class="pill ${dr?(dr.open?'y':'g'):''}">${dr?(dr.open?'Door open':'Door closed'):'Door: no sensor data'}</span></p>${rows||'<p class="mute sm">No lock commands for this locker yet.</p>'}<div class="two"><button class="btn o" onclick="hwTest(${i})">Test open (no payment)</button>${role()==='main'&&db.sim&&db.sim[setOf(i)]?`<button class="btn o" onclick="hwDoorClose(${i})">Simulate door closed</button>`:''}</div></div>`;
+ const dr=HW.door(i),on=HW.online(i);
+ const hw=`<div class="card mon hwbox" style="margin-top:12px"><h2 style="font-size:17px">Lock and door</h2><p style="margin:4px 0"><span class="pill ${on?'g':'r'}">${on?'Controller online':HW.known(i)?'Controller offline':'No controller'}</span><span class="pill ${dr?(dr.open?'y':'g'):''}">${dr?(dr.open?'Door open':'Door closed'):'Door: no sensor data'}</span></p><div class="two"><button class="btn o" onclick="hwTest(${i})">Test open (no payment)</button>${role()==='main'&&db.sim&&db.sim[setOf(i)]?`<button class="btn o" onclick="hwDoorClose(${i})">Simulate door closed</button>`:''}</div></div>`;
  const ac=sh.querySelector('.acts');if(ac)ac.insertAdjacentHTML('beforebegin',hw);else sh.insertAdjacentHTML('beforeend',hw)};
 
 /* ---- Admin side: monitor card on Overview and on set-admin Lockers tab ---- */
 X.monCard=k=>{
  const sets=k===null?VK():[k];
  const dv=sets.map(j=>{const d=db.dev[j+1]||{},on=HW.online(j*N),kn=HW.known(j*N);return `<div class="dev"><span class="dot ${on?'on':kn?'off':'nv'}"></span><b>${esc(setTitle(j))}</b><span class="pill ${on?'g':kn?'r':''}">${on?(d.sim?'Simulator':'Online'):kn?'Offline':'Not connected'}</span></div>`}).join('');
- const ev=[];db.cmds.filter(c=>k===null?!hidSet(c.set-1):c.set===k+1).slice(0,6).forEach(c=>ev.push([c.t,c.st==='done'?'ok':c.st==='failed'?'er':'wt',(c.st==='done'?'Opened':c.st==='failed'?'Failed':'Sending')+' · '+lab(c.box-1)+(c.err?' · '+c.err:'')]));
- const evh=ev.length?ev.map(e=>`<div class="ev ${e[1]}"><time>${new Date(e[0]).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</time><div><b>${esc(e[2])}</b></div></div>`).join(''):'<p class="mute sm">Lock commands will show up here live.</p>';
- const fails=db.cmds.filter(c=>c.st==='failed'&&Date.now()-c.t<36e5&&(k===null?!hidSet(c.set-1):c.set===k+1)).length;
  const sim=role()==='main'?`<div class="two">${sets.map(j=>db.sim&&db.sim[j+1]?`<button class="btn o" onclick="hwSim(${j+1},'off')">Stop simulator: ${esc(setTitle(j))}</button>`:`<button class="btn o" onclick="hwSim(${j+1},'on')">Start simulator: ${esc(setTitle(j))}</button>`).join('')}</div><p class="mute sm" style="margin:6px 0 0">The simulator pretends to be the lock hardware, so you can try the whole flow before the ESP32 arrives.</p>`:'';
- return `<div class="card mon"><div class="rowb"><h2>Live lock monitor</h2>${fails?`<span class="badge f">${fails} failed (1h)</span>`:'<span class="badge">All good</span>'}</div>${dv}<p style="margin:12px 0 2px;font-weight:700">Recent lock commands</p>${evh}${sim}</div>`};
+ return `<div class="card mon"><div class="rowb"><h2>Live lock monitor</h2></div>${dv}${sim}</div>`};
 const _owner3=owner;
 owner=function(){_owner3();if(HW_ON&&otab==='ov')X.inject(X.monCard(null))};
 const _manager3=manager;
@@ -671,41 +767,25 @@ setInterval(()=>{if(!document.hidden)xPull()},1000);xPull();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)xPull()});
 addEventListener('focus',xPull);addEventListener('online',()=>{xPush();xPull()});
 
-/* ===== Lock Neyo v9: SELL tab, CASH tab, server-ready shop data ===== */
+/* ===== Lock Neyo v9: SELL tab and server-ready shop data ===== */
 (()=>{const st=document.createElement('style');st.textContent=`
-.cashamt{font-size:34px;font-weight:800;color:var(--amber);letter-spacing:-.02em}
-.cashrow{border:1.5px solid var(--amber);border-radius:16px;padding:12px 14px;margin:10px 0;background:linear-gradient(180deg,color-mix(in srgb,var(--amber) 10%,var(--panel)),var(--panel))}
-.cashbn{margin:10px 0;padding:11px 14px;border-radius:14px;background:var(--amber);color:#1a1405;font-weight:800;cursor:pointer;text-align:center}
 .buyer{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;background:var(--bg)}
 .selsum{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px dashed var(--gold);font-weight:700;color:var(--gold)}
 .sellhero{border:1.5px solid var(--gold);box-shadow:0 0 0 4px var(--glow),var(--sh)}
 .qk{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}`;document.head.appendChild(st)})();
 
-const pn=ks=>db.pays.filter(p=>p.st==='pending'&&(ks===null||ks.includes(X.si(p)))).length;
-const pc=ks=>{const n=pn(ks);return n?' ('+n+')':''};
-const banner=(n,fn)=>`<div class="cashbn" onclick="${fn}('cash')">💵 ${n} cash payment${n>1?'s':''} waiting · tap to confirm</div>`;
-const rmCash=()=>[...app.querySelectorAll('.card')].forEach(c=>{const h=c.querySelector('h2');if(h&&h.textContent==='Cash to confirm')c.remove()});
-function swapBody(h){const s=app.querySelector('.seg');if(!s)return;let n=s.nextElementSibling;while(n&&!n.matches('button.btn.o')){const x=n.nextElementSibling;n.remove();n=x}s.insertAdjacentHTML('afterend',h)}
-
-/* Cash screen: shared by owner and set admins. Online payments are automatic. */
-const cashView=ks=>VIP.cash(ks);
-
-/* ---- Owner panel: tabs Overview / Lockers / Cash / Sell / History ---- */
+/* ---- Owner panel: tabs Overview / Lockers / Sell ---- */
 const _own4=owner;
-owner=function(){const t=otab;if(t==='cash')otab='hi';_own4();otab=t;
+owner=function(){_own4();
  const s0=app.querySelector('.seg');if(!s0)return;
- s0.outerHTML=seg(t,[['ov','Overview'],['lk','Lockers'],['cash','Cash'+pc(VK())],['ac','Sell'],['hi','History']],'setO');
- if(t==='cash')swapBody(cashView(VK()));
- else{rmCash();const n=pn(VK());if(n&&t!=='ac')app.querySelector('.seg').insertAdjacentHTML('afterend',banner(n,'setO'))}
- if(t==='ov')app.innerHTML=app.innerHTML.replace(/Give access/g,'Sell more');maskMail()};
+ s0.outerHTML=seg(otab,[['ov','Overview'],['lk','Lockers'],['ac','Sell']],'setO');
+ if(otab==='ov')app.innerHTML=app.innerHTML.replace(/Give access/g,'Sell more');maskMail()};
 
-/* ---- Set admin panel: Cash tab with badge, clean Lockers tab ---- */
+/* ---- Set admin panel: Lockers and Payments ---- */
 const _mgr4=manager;
-manager=function(){const t=mtab;if(t==='cash')mtab='py';_mgr4();if(t==='cash')mtab='cash';
- const my=mySets(),ks=my.map(x=>x-1),s0=app.querySelector('.seg');if(!s0)return;
- s0.outerHTML=seg(mtab,(my.length>1?[['ov','Overview']]:[]).concat([['lk','Lockers'],['cash','Cash'+pc(ks)],['py','Payments'],['ac','Activity']]),'setM');
- if(mtab==='cash')swapBody(cashView(ks));
- else{rmCash();const n=pn(ks);if(n)app.querySelector('.seg').insertAdjacentHTML('afterend',banner(n,'setM'))}};
+manager=function(){_mgr4();
+ const my=mySets(),s0=app.querySelector('.seg');if(!s0)return;
+ s0.outerHTML=seg(mtab,(my.length>1?[['ov','Overview']]:[]).concat([['lk','Lockers'],['py','Payments']]),'setM')};
 
 /* ---- SELL tab: Sell Private / Sell Public ---- */
 let stype='priv';
@@ -728,7 +808,7 @@ const maskMail=()=>{if(otab==='ac')return;let h=app.innerHTML;new Set(db.access.
 /* ---- Server-ready: everything that belongs to ONE shop owner, in one object ----
    Later, save SHOP.slice(email) per owner on your server instead of one shared row. */
 const SHOP={slice:e=>{const ks=db.access.filter(a=>a.email===e).map(a=>a.set-1);return{owner:e,sets:ks.map(k=>({no:k+1,...db.sets[k]})),boxes:db.boxes.map((b,g)=>[g,b]).filter(x=>ks.includes(Math.floor(x[0]/N))),pays:db.pays.filter(p=>ks.includes(X.si(p))),comps:db.comps.filter(c=>ks.includes(Math.floor((c.box-1)/N)))}}};
-/* ===== Lock Neyo v10: VIP cash desk, payment details button, VIP customer payments and orders ===== */
+/* ===== Lock Neyo v10: payment details, customer payments and orders ===== */
 (()=>{const st=document.createElement('style');st.textContent=`
 .vh{position:relative;overflow:hidden;border-radius:26px;padding:20px 20px 18px;margin:14px 0;color:#f7f0dc;background:radial-gradient(130% 150% at 0% 0%,#2b3560 0%,#111a36 52%,#070b17 100%);border:1px solid rgba(233,200,120,.5);box-shadow:0 18px 44px rgba(0,0,0,.28),0 0 0 4px var(--glow),inset 0 1px 0 rgba(255,255,255,.1)}
 .vh::before{content:"";position:absolute;right:-70px;top:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(233,200,120,.32),transparent 70%);pointer-events:none}
@@ -752,13 +832,6 @@ const SHOP={slice:e=>{const ks=db.access.filter(a=>a.email===e).map(a=>a.set-1);
 .vamt{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--amber)}
 .vdet{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:999px;border:1.5px solid var(--gold);background:linear-gradient(135deg,rgba(243,220,157,.26),rgba(195,154,69,.1));color:var(--gold);font:800 12.5px Manrope,sans-serif;cursor:pointer;white-space:nowrap;transition:transform .15s}
 .vdet:active{transform:scale(.94)}
-.vc{border-radius:20px;padding:16px;margin:12px 0;border:1.5px solid var(--amber);background:linear-gradient(160deg,color-mix(in srgb,var(--amber) 14%,var(--panel)),var(--panel) 70%);box-shadow:0 10px 26px color-mix(in srgb,var(--amber) 18%,transparent);animation:vglow 2.6s ease-in-out infinite}
-@keyframes vglow{50%{box-shadow:0 10px 32px color-mix(in srgb,var(--amber) 40%,transparent)}}
-.vwho{display:flex;flex-direction:column;gap:3px;margin:12px 0 2px;font-size:14.5px}.vwho .mute{font-size:12.5px}
-.vok{text-align:center;padding:20px 10px}.vok b{display:block;font-size:18px;margin-top:6px}
-.vfs{display:flex;gap:8px;margin:10px 0 6px}
-.vf{flex:1;padding:9px 0;border-radius:12px;border:1.5px solid var(--line);background:none;color:var(--mute);font:800 13px Manrope,sans-serif;cursor:pointer}
-.vf.on{background:var(--grad);color:#1a1405;border-color:transparent}
 .vr{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.vr:last-child{border:0}
 .vic{flex:none;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 26%,var(--panel)),var(--panel));border:1px solid var(--line)}
 .vrm{flex:1;min-width:0}
@@ -766,7 +839,6 @@ const SHOP={slice:e=>{const ks=db.access.filter(a=>a.email===e).map(a=>a.set-1);
 .vr .vamt{font-size:22px;color:var(--ink)}
 .vr .vrm small{white-space:normal;overflow:visible}
 .vr .vpr{margin-bottom:3px;gap:8px}
-.vnote{margin:12px 0;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--amber);background:color-mix(in srgb,var(--amber) 10%,var(--panel));font-size:14px}
 .vst{display:flex;gap:10px;margin:14px 0}
 .vst div{flex:1;border-radius:18px;padding:14px;background:linear-gradient(160deg,var(--panel),var(--bg));border:1px solid var(--line);box-shadow:var(--sh);font-size:12.5px;color:var(--mute)}
 .vst b{display:block;font-size:28px;line-height:1.15;color:var(--ink);letter-spacing:-.02em}
@@ -788,48 +860,34 @@ const SHOP={slice:e=>{const ks=db.access.filter(a=>a.email===e).map(a=>a.set-1);
 .vtt{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 `;document.head.appendChild(st)})();
 
-const VIP={cf:'all',
+const VIP={
  fdt:t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),
- ago:t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?'just now':m<1440?dur(t)+' ago':fmt(t)},
  priv:p=>role()==='main'&&db.access.some(a=>a.set===X.si(p)+1),
  who:p=>VIP.priv(p)?'Private shop customer':esc(p.name||'Customer')+' · '+esc(p.phone||''),
- stt:p=>p.st==='pending'?['wt','Cash waiting']:p.st==='rejected'?['no','Not received']:['ok',p.method==='Cash'?'Received ✓':'Paid ✓'],
- cst:p=>p.st==='pending'?['wt','Pending']:p.st==='rejected'?['no','Not received']:['ok','Paid ✓'],
+ stt:p=>['ok','Paid ✓'],
+ cst:p=>['ok','Paid ✓'],
  /* one payment row for the shop side: price + Details button side by side */
- row:p=>{const s=VIP.stt(p),cash=p.method==='Cash';
-  return `<div class="vr"><div class="vic">${cash?'💵':'⚡'}</div><div class="vrm"><div class="vpr"><span class="vamt">₹${p.amt}</span><button class="vdet" onclick="payDetail('${p.id}')">ⓘ Details</button><span class="vp ${s[0]}" style="margin-left:auto">${s[1]}</span></div><small><b style="color:var(--ink)">${lab(p.box-1)}</b>${p.kind?' · '+esc(p.kind):''}</small><small>${VIP.who(p)} · ${fmt(p.t)}</small></div></div>`},
- cash:ks=>{
-  const all=db.pays.filter(p=>ks===null||ks.includes(X.si(p))),pend=all.filter(p=>p.st==='pending'),d=X.dk(Date.now()),nw=new Date(),
-   good=all.filter(okp),td=good.filter(p=>X.dk(p.t)===d),
-   mo=good.filter(p=>{const q=new Date(p.t);return q.getMonth()===nw.getMonth()&&q.getFullYear()===nw.getFullYear()}),
-   cashT=sumAmt(td.filter(p=>p.method==='Cash')),onT=sumAmt(td.filter(p=>p.method!=='Cash')),
-   f=VIP.cf,hist=all.filter(p=>p.st!=='pending'&&(f==='all'||(f==='cash')===(p.method==='Cash'))).slice(0,15),
-   chips=[['all','All'],['cash','💵 Cash'],['online','⚡ Online']].map(x=>`<button class="vf ${f===x[0]?'on':''}" onclick="vipCF('${x[0]}')">${x[1]}</button>`).join('');
-  return `<div class="vh"><div class="rowb"><span class="vk">💵 Cash Desk</span><span class="vp gd">★ VIP</span></div><div class="vbig">₹${cashT}</div><div class="vsub">Cash received today · आज की नकद रकम</div><div class="vm"><div><b>${pend.length}</b>Waiting</div><div><b>₹${onT}</b>Online today</div><div><b>₹${sumAmt(mo)}</b>This month</div></div></div>
-  <div class="card"><div class="rowb"><h2>Confirm cash</h2><span class="vp ${pend.length?'wt':''}">${pend.length} waiting</span></div><p class="mute sm">Take the money, then tap Received. The locker opens right away. / रकम लेकर "Received" दबाएं।</p>${pend.length?pend.map(p=>`<div class="vc"><div class="vpr"><span class="vamt">₹${p.amt}</span><button class="vdet" onclick="payDetail('${p.id}')">ⓘ Details</button><span class="vp wt" style="margin-left:auto">${esc(p.kind||'Start')}</span></div><div class="vwho"><b>${lab(p.box-1)}</b><span>👤 ${VIP.who(p)}</span><span class="mute">🕒 ${fmt(p.t)} · ${VIP.ago(p.t)}</span></div><div class="two"><button class="btn g" onclick="xCash('${p.id}',1)">✓ Received</button><button class="btn r" onclick="xCash('${p.id}',0)">✗ Not received</button></div></div>`).join(''):'<div class="vok"><div style="font-size:42px">✅</div><b>All clear</b><p class="mute sm">No cash waiting.</p></div>'}</div>
-  <div class="card"><h2>🧾 Payment history</h2><p class="mute sm">Tap Details next to any price to see the full payment.</p><div class="vfs">${chips}</div>${hist.length?hist.map(VIP.row).join(''):'<p class="mute">No payments yet.</p>'}</div>`},
+ row:p=>{const s=VIP.stt(p);
+  return `<div class="vr"><div class="vic">⚡</div><div class="vrm"><div class="vpr"><span class="vamt">₹${p.amt}</span><button class="vdet" onclick="payDetail('${p.id}')">ⓘ Details</button><span class="vp ${s[0]}" style="margin-left:auto">${s[1]}</span></div><small><b style="color:var(--ink)">${lab(p.box-1)}</b>${p.kind?' · '+esc(p.kind):''}</small><small>${VIP.who(p)} · ${fmt(p.t)}</small></div></div>`},
  pays:k=>{const m=db.pays.filter(p=>Math.floor((p.box-1)/N)===k);
   return `<div class="vh"><span class="vk">🧾 Payments</span><div class="vbig">₹${setRev(k)}</div><div class="vsub">Total revenue · ${m.length} payment${m.length===1?'':'s'}</div></div><div class="card"><h2>All payments</h2><p class="mute sm">Tap Details next to any price to see the full payment.</p>${m.length?m.slice(0,50).map(VIP.row).join(''):'<p class="mute">No payments yet.</p>'}</div>`},
  /* customer side */
  empty:ph=>`<div class="card" style="text-align:center;padding:30px 18px"><div style="font-size:46px">🧾</div><h2>No orders yet</h2><p class="mute">No payments yet for ${esc(ph)}. Scan a locker to get started.</p><button class="btn o" onclick="forget()">Use a different number</button></div>`,
  wallet:(c,ph,m)=>{const since=new Date(c.since||Date.now()).toLocaleDateString('en-IN',{month:'short',year:'2-digit'});
   return `<div class="vh"><div class="rowb"><span class="vk">Lock Neyo · Member</span><span class="vp gd">★ VIP</span></div><div class="vbig">₹${c.paid}</div><div class="vsub">Total paid</div><div class="vm"><div><b>${c.visits}</b>Orders</div><div><b>${m.filter(okp).length}</b>Receipts</div><div><b>${since}</b>Member since</div></div><div class="vcard">${esc(c.name||'')} · ${mask(ph)}</div></div>`},
- note:m=>{const w=m.filter(p=>p.st==='pending');return w.length?`<div class="vnote">⏳ <b>₹${sumAmt(w)}</b> cash is waiting for the shopkeeper to confirm. Please pay at the counter.</div>`:''},
  mini:c=>`<div class="vst"><div><b>${c.visits}</b>Orders</div><div class="g"><b>₹${c.paid}</b>Total paid</div></div>`,
- rcpt:p=>{const s=VIP.cst(p),mt=p.method||p.app||'Online',cash=mt==='Cash';
-  return `<details class="vrc"><summary><div class="vic">${cash?'💵':'⚡'}</div><div class="vrm"><b>${lab(p.box-1)}</b><small>${fmt(p.t)} · ${esc(mt)}${p.kind?' · '+esc(p.kind):''}</small></div><div class="vra"><b>₹${p.amt}</b><span class="vp ${s[0]}">${s[1]}</span></div></summary><div class="dl"><div><span>Receipt no.</span><b>${esc(p.id)}</b></div><div><span>Method</span><b>${esc(mt)}</b></div><div><span>For</span><b>${esc(p.kind||'Locker start')}</b></div><div><span>Status</span><b>${s[1]}</b></div><div style="grid-column:1/-1"><span>Date and time</span><b>${VIP.fdt(p.t)}</b></div></div></details>`},
+ rcpt:p=>{const s=VIP.cst(p);
+  return `<details class="vrc"><summary><div class="vic">⚡</div><div class="vrm"><b>${lab(p.box-1)}</b><small>${fmt(p.t)} · Online${p.kind?' · '+esc(p.kind):''}</small></div><div class="vra"><b>₹${p.amt}</b><span class="vp ${s[0]}">${s[1]}</span></div></summary><div class="dl"><div><span>Receipt no.</span><b>${esc(p.id)}</b></div><div><span>Method</span><b>Online</b></div><div><span>For</span><b>${esc(p.kind||'Locker start')}</b></div><div><span>Status</span><b>${s[1]}</b></div><div style="grid-column:1/-1"><span>Date and time</span><b>${VIP.fdt(p.t)}</b></div></div></details>`},
  tl:m=>m.length?`<div class="vt">${m.map(p=>{const s=VIP.cst(p);return `<div class="vti ${s[0]}"><div class="rowb"><span class="vtt">${p.kind?'Extra time':'Locker booked'}</span><b style="font-size:18px">₹${p.amt}</b></div><div style="font-weight:700">${lab(p.box-1)}</div><div class="mute sm">${fmt(p.t)} · ${esc(p.method||p.app||'Online')} · ${esc(p.id)}</div><span class="vp ${s[0]}">${s[1]}</span></div>`}).join('')}</div>`:'<p class="mute">No orders yet. Scan a locker to get started.</p>'
 };
-function vipCF(k){VIP.cf=k;admin()}
 /* Details sheet for one payment (shop owner and set admins) */
 function payDetail(id){sync();const p=db.pays.find(x=>x.id===id);if(!p||!canManage(p.box-1))return;
- const g=p.box-1,b=db.boxes[g]||{},c=db.customers[p.phone],pv=VIP.priv(p),s=VIP.stt(p),cash=p.method==='Cash',
+ const g=p.box-1,b=db.boxes[g]||{},c=db.customers[p.phone],pv=VIP.priv(p),s=VIP.stt(p),
   live=b.s==='full'&&b.phone===p.phone?'In use · '+dur(b.since):'Free / released',
-  rows=[['Locker',esc(lab(g))],['For',esc(p.kind||'Locker start')],['Method',cash?'Cash':'Online'],['Receipt no.',esc(p.id)],['Date and time',VIP.fdt(p.t)],['Locker now',live]];
+  rows=[['Locker',esc(lab(g))],['For',esc(p.kind||'Locker start')],['Method','Online'],['Receipt no.',esc(p.id)],['Date and time',VIP.fdt(p.t)],['Locker now',live]];
  if(!pv){rows.push(['Customer',esc(p.name||'—')],['Mobile',esc(p.phone||'—')]);if(c)rows.push(['Customer visits',c.visits],['Paid so far','₹'+c.paid])}
  else rows.push(['Customer','Private shop customer']);
- $('sheet').innerHTML=`<div class="ov" onclick="closeSheet()"><div class="sheet" onclick="event.stopPropagation()"><div class="grab"></div><div class="vh" style="margin:4px 0 10px"><div class="rowb"><span class="vk">${cash?'💵 Cash':'⚡ Online'} payment</span><span class="vp ${s[0]}">${s[1]}</span></div><div class="vbig">₹${p.amt}</div><div class="vsub">${lab(g)}</div></div><div class="dl">${rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>${p.st==='pending'?`<div class="two"><button class="btn g" onclick="payAct('${p.id}',1)">✓ Received</button><button class="btn r" onclick="payAct('${p.id}',0)">✗ Not received</button></div>`:''}${!pv&&p.phone?`<a class="btn o" href="tel:${esc(p.phone)}" style="text-decoration:none;text-align:center">📞 Call customer</a>`:''}<button class="btn o" onclick="closeSheet()">Close</button></div></div>`}
-function payAct(id,y){xCash(id,y);closeSheet()}
+ $('sheet').innerHTML=`<div class="ov" onclick="closeSheet()"><div class="sheet" onclick="event.stopPropagation()"><div class="grab"></div><div class="vh" style="margin:4px 0 10px"><div class="rowb"><span class="vk">⚡ Online payment</span><span class="vp ${s[0]}">${s[1]}</span></div><div class="vbig">₹${p.amt}</div><div class="vsub">${lab(g)}</div></div><div class="dl">${rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>${!pv&&p.phone?`<a class="btn o" href="tel:${esc(p.phone)}" style="text-decoration:none;text-align:center">📞 Call customer</a>`:''}<button class="btn o" onclick="closeSheet()">Close</button></div></div>`}
 
 
 /* Delete one of the owner's own sets (never a set sold to a shop: use Take back for those) */
@@ -845,11 +903,9 @@ function delSet(k){if(role()!=='main')return;sync();
  db.sets.splice(k,1);db.boxes.splice(lo,N);
  db.pays=db.pays.filter(p=>p.box<=lo||p.box>hi);db.pays.forEach(p=>{if(p.box>hi)p.box-=N});
  db.comps=db.comps.filter(c=>c.box<=lo||c.box>hi);db.comps.forEach(c=>{if(c.box>hi)c.box-=N});
- db.logs=db.logs.filter(l=>l.b<=lo||l.b>hi);db.logs.forEach(l=>{if(l.b>hi)l.b-=N});
  db.cmds=(db.cmds||[]).filter(c=>c.box<=lo||c.box>hi);db.cmds.forEach(c=>{if(c.box>hi){c.box-=N}if(c.set>k+1)c.set-=1});
  db.access.forEach(a=>{if(a.set>k+1)a.set-=1});
  db.oos=mv(db.oos);db.clean=mv(db.clean);db.door=mv1(db.door);db.dev=ms(db.dev);if(db.sim)db.sim=ms(db.sim);
- db.audit.unshift({t:Date.now(),m:nm+' deleted'});
  oset=0;otab='ov';save();admin();toast(nm+' deleted.')}
 /* ===== Lock Neyo v11: give lockers by NUMBER (no sets). Numbered 1,2,3... for the shop. ===== */
 accForm=function(){
@@ -865,7 +921,6 @@ function sellNow(){if(role()!=='main')return;
  const blocks=Math.ceil(tot/N);if(db.sets.length+blocks>60)return er('Not enough room in the system for that many lockers.');
  let left=tot;
  for(let i=0;i<blocks;i++){const c=Math.min(N,left);left-=c;db.sets.push({uses:0,cap:c});for(let q=0;q<N;q++)db.boxes.push({s:'free',open:false});const k=db.sets.length-1;assignSet(k,e,shop);db.access.push({email:e,set:k+1})}
- db.audit.unshift({t:Date.now(),m:tot+' locker'+(tot>1?'s':'')+' given to '+e+' ('+shop+')'});
  db.sold=db.sold||{};db.sold[e]=db.sold[e]||Date.now();save();admin();toast(tot+' locker'+(tot>1?'s':'')+' given to '+shop+'.')}
 /* QR posters: show the shop's own locker number, plus a short code for typing by hand */
 const posLab=(k,j)=>{const s=db.sets[k]||{};return s.co?(s.shop?esc(s.shop)+' · ':'')+'Locker '+dno(k*N+j):esc(setTitle(k))+' · Locker '+(j+1)};
@@ -893,7 +948,82 @@ function sellFind(){const q=$('sq').value.trim().toLowerCase(),num=/^\d+$/.test(
  document.querySelectorAll('.buyer[data-q]').forEach(c=>{const tot=+c.dataset.n,hitN=num>=1&&num<=tot,show=!q||hitN||c.dataset.q.includes(q),h=c.querySelector('.hit');c.style.display=show?'':'none';if(h)h.textContent=hitN?'✅ Locker '+num+' is allotted to this shop':'';if(show)n++});
  $('sres').textContent=q?n+' shop'+(n===1?'':'s')+' found':'';$('sno').style.display=q&&!n?'':'none'}
 
-route();
+if(!/^box-\d+(-\d+)?$/.test(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search);
+if(cleanupLegacyData())save();
+/* ===== Lock Neyo v13: Sell Public holds the sale form + per-shop Razorpay =====
+   PASTE THIS BLOCK just above the line:  initAuth();  */
+const RZ=()=>(db.rzp=db.rzp||{});            /* { shopGmail: {keyId, t} }  (public Key ID only, never the secret) */
+const shopMail=g=>(db.sets[setOf(g)-1]||{}).co||'';
+stype='pub';
+
+/* ---- Sell tab: everything moves to Sell Public, Sell Private stays empty ---- */
+const _af=accForm,_al=accList;
+accForm=function(){
+ if(stype==='priv')return sellSeg()+`<div class="card sellhero"><h2>🔒 Sell Private</h2><p class="mute sm">Empty for now.</p></div>`;
+ const t=stype;stype='priv';const a=sellSeg();let h=_af();stype=t;
+ h=h.startsWith(a)?h.slice(a.length):h;
+ return sellSeg()+h.replace('🔒 Sell Private','🌐 Sell Public').replace('<div class="err" id="gr"></div>','<button class="btn o" onclick="rzOpenForm()">💳 Add Razorpay for this shop</button><p class="mute sm" style="margin:6px 0 0">Optional now. You can also add it later from the shop card below.</p><div class="err" id="gr"></div>')};
+accList=function(){
+ if(stype==='priv')return '';
+ const t=stype;stype='priv';const h=_al();stype=t;
+ return h.replace(/(<div class="buyer"[^>]*>[\s\S]*?)(<div class="two">[\s\S]*?revokeAll\('([^']+)'\))/g,(m,a,b,enc)=>{
+  const e=decodeURIComponent(enc),r=RZ()[e];
+  return a+`<div class="dl"><div style="grid-column:1/-1"><span>Customer payments go to</span><b>${r?'Shop’s own Razorpay ✓ ('+esc(r.keyId.slice(0,12))+'…)':'Not connected yet'}</b></div></div><button class="btn ${r?'o':''}" onclick="rzOpen('${enc}')">💳 ${r?'Edit':'Add'} Razorpay</button>`+b})};
+
+/* ---- Add Razorpay sheet ---- */
+function rzOpenForm(){const e=($('ge').value||'').trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(e)){$('gr').textContent='First enter the buyer’s Gmail.';return}rzOpen(encodeURIComponent(e))}
+function rzOpen(enc){const e=decodeURIComponent(enc),r=RZ()[e];
+ $('sheet').innerHTML=`<div class="ov" onclick="closeSheet()"><div class="sheet" onclick="event.stopPropagation()"><div class="grab"></div><h2>💳 Razorpay for this shop</h2><p class="mute sm">This shop’s customer payments go straight to this Razorpay account, not to you. Cards, UPI and QR show up for customers automatically (they must be enabled in the shop’s Razorpay dashboard).</p><label>Key ID</label><input id="rk" autocomplete="off" placeholder="rzp_live_xxxxxxxx" value="${esc(r?r.keyId:'')}"><label>Key Secret</label><input id="rs" type="password" autocomplete="off" placeholder="From the shop’s Razorpay dashboard"><label>Admin PIN</label><input id="rp" type="password" autocomplete="off" placeholder="Your private PIN (set on the server)"><p class="mute sm">The secret goes only to your private server. It is never saved in this app’s data.</p><div class="err" id="re"></div><button class="btn" onclick="rzSave('${enc}')">Save Razorpay</button>${r?`<button class="btn r" onclick="rzDel('${enc}')">Disconnect</button>`:''}<button class="btn o" onclick="closeSheet()">Cancel</button></div></div>`}
+async function rzCall(action,body){
+ const r=await fetch(SB_URL+'/functions/v1/rzp',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({action,...body})}),j=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(j.error||('Server error '+r.status+' (is the rzp function deployed?)'));return j}
+async function rzSave(enc){const e=decodeURIComponent(enc),k=$('rk').value.trim(),s=$('rs').value.trim(),er=m=>{$('re').textContent=m};
+ if(role()!=='main')return;
+ if(!/^rzp_(live|test)_[A-Za-z0-9]+$/.test(k))return er('Enter a valid Key ID (starts with rzp_live_ or rzp_test_).');
+ if(s.length<8)return er('Enter the Key Secret.');
+ try{await rzCall('save',{shop:e,keyId:k,keySecret:s,pin:$('rp').value.trim()});RZ()[e]={keyId:k,t:Date.now()};save();closeSheet();admin();toast('Razorpay connected. This shop’s payments now go to its own account.')}catch(x){er(x.message)}}
+async function rzDel(enc){const e=decodeURIComponent(enc);if(role()!=='main')return;
+ try{await rzCall('delete',{shop:e,pin:$('rp').value.trim()});delete RZ()[e];save();closeSheet();admin();toast('Razorpay disconnected.')}catch(x){$('re').textContent=x.message}}
+
+/* ---- Customer payment: opens the SHOP's Razorpay checkout ---- */
+function rzLoad(){return new Promise((ok,no)=>{if(window.Razorpay)return ok();const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=ok;s.onerror=()=>no(new Error('Could not load Razorpay'));document.head.appendChild(s)})}
+async function rzPay(i,amt,done){const unlock=()=>document.querySelectorAll('.btn').forEach(x=>x.disabled=false);
+ try{await rzLoad();const shop=shopMail(i),o=await rzCall('order',{shop,amount:amt,locker:i+1});
+  new Razorpay({key:o.keyId,order_id:o.orderId,amount:o.amount,currency:'INR',name:(db.sets[setOf(i)-1]||{}).shop||'Lock Neyo',description:lab(i),prefill:{contact:(flow&&flow.phone)||dev.vphone||''},
+   handler:async res=>{try{await rzCall('verify',{shop,...res});done(res.razorpay_payment_id)}catch(e){unlock();toast('Payment could not be verified: '+e.message)}},
+   modal:{ondismiss:unlock}}).open()}
+ catch(e){unlock();toast('Payment failed: '+e.message)}}
+const _pnR=payNow;
+payNow=function(i,m){sync();const r=RZ()[shopMail(i)];if(!r)return _pnR(i,m);
+ if(db.boxes[i].s!=='free'||X.bl(i)){flow={};box(i);toast('This locker is not available.');return}
+ document.querySelectorAll('.btn').forEach(x=>x.disabled=true);
+ rzPay(i,FEE,pid=>{_pnR(i,'Online');setTimeout(()=>{const p=db.pays[0];if(p&&p.box===i+1){p.rid=pid;p.via='Razorpay';save()}},1800)})};
+const _xsR=xSettle;
+xSettle=function(i,m){sync();if(!owned(i))return;const r=RZ()[shopMail(i)],b=db.boxes[i],due=Math.max(0,X.fare(b)-(b.paid||0));
+ if(!r||!due)return _xsR(i,m);
+ rzPay(i,due,pid=>{_xsR(i,'Online');const p=db.pays[0];if(p){p.rid=pid;p.via='Razorpay'}save()})};
+
+/* ===== v13: cleanup of old cash data + VIP look for admin panels ===== */
+(()=>{let ch=false;db.pays.forEach(x=>{if(x.st==='pending'){x.st='rejected';ch=true}});db.boxes.forEach((b,i)=>{if(b.hold){db.boxes[i]={s:'free',open:false};delete dev[i];ch=true}});if(db.logs){delete db.logs;ch=true}if(db.audit){delete db.audit;ch=true}if(ch)save()})();
+(()=>{const st=document.createElement('style');st.textContent=`
+nav{backdrop-filter:blur(14px);background:color-mix(in srgb,var(--panel) 88%,transparent)}
+nav button.on{text-shadow:0 0 14px var(--glow)}
+.seg{box-shadow:var(--sh)}.seg button{transition:background .2s,color .2s}
+.btn:not(.o):not(.g):not(.r){background-size:200% 100%;background-image:linear-gradient(110deg,#f3dc9d,#d7b55f 48%,#f3dc9d);transition:background-position .35s,transform .15s}
+.btn:not(.o):not(.g):not(.r):hover{background-position:100% 0}
+.card{border-top:2px solid color-mix(in srgb,var(--gold) 45%,var(--line))}
+.stat{border-radius:16px}`;document.head.appendChild(st)})();
+const heroHtml=(l,big,sub,a,b,c)=>`<div class="vh"><div class="rowb"><span class="vk">${l}</span><span class="vp gd">★ VIP</span></div><div class="vbig">${big}</div><div class="vsub">${sub}</div><div class="vm">${[a,b,c].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div></div>`;
+const swapHero=h=>{const t=app.querySelector('h1');if(!t)return;const q=t.nextElementSibling;if(q&&q.tagName==='P')q.remove();t.outerHTML=h};
+const todayAmt=f=>sumAmt(db.pays.filter(x=>f(x)&&okp(x)&&X.dk(x.t)===X.dk(Date.now())));
+const _ow13=owner;
+owner=function(){_ow13();const V=VK(),occ=V.reduce((a,k)=>a+db.boxes.slice(k*N,k*N+capOf(k)).filter(b=>b.s==='full').length,0),tot=capSum(V);
+ swapHero(heroHtml('👑 Main Admin','₹'+V.reduce((a,k)=>a+setRev(k),0),'Total revenue · online payments',[occ,'In use'],[tot-occ,'Free'],['₹'+todayAmt(x=>!hidSet(X.si(x))),'Today']))};
+const _mg13=manager;
+manager=function(){_mg13();const my=mySets(),ks=my.map(x=>x-1),tot=capSum(ks),occ=ks.reduce((a,k)=>a+db.boxes.slice(k*N,k*N+capOf(k)).filter(b=>b.s==='full').length,0),shop=(db.sets[my[0]-1]||{}).shop||'My lockers';
+ swapHero(heroHtml('🏪 '+esc(shop),'₹'+ks.reduce((a,k)=>a+setRev(k),0),'Total revenue · online payments',[occ,'In use'],[tot-occ,'Free'],['₹'+todayAmt(x=>ks.includes(X.si(x))),'Today']))};
+
+initAuth();
 </script>
 </body>
 </html>
